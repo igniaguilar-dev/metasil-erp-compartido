@@ -1,0 +1,48 @@
+{%- set ot = frappe.db.get_value("Project", doc.ot, ["project_name", "customer", "metasil_linea", "metasil_tipo_ot"], as_dict=1) if doc.get("ot") else none -%}
+{%- macro fd(v) -%}{%- if v -%}{%- set s = v|string -%}{{ s[8:10] }}.{{ s[5:7] }}.{{ s[0:4] }}{%- endif -%}{%- endmacro -%}
+{%- macro fn(v, d=2) -%}{{ ("{:,.%df}" % d).format(v or 0) }}{%- endmacro -%}
+{%- macro sem(s) -%}{%- if s -%}<span class="sem {{ s|lower }}">{{ s }}</span>{%- else -%}—{%- endif -%}{%- endmacro -%}
+{%- macro tb(rows, cols) -%}<table class="g"><thead><tr>{% for c in cols %}<th class="{{ 'n' if c[2] in ['n','p','i'] else '' }}">{{ c[1] }}</th>{% endfor %}</tr></thead><tbody>{% for r in rows %}<tr>{% for c in cols %}{% set v = r.get(c[0]) %}<td class="{{ 'n' if c[2] in ['n','p','i'] else '' }}">{% if c[2] == 'n' %}{{ fn(v) }}{% elif c[2] == 'i' %}{{ fn(v, 0) }}{% elif c[2] == 'p' %}{{ fn(v, 1) }} %{% elif c[2] == 'd' %}{{ fd(v) }}{% elif c[2] == 'c' %}{{ '✔' if v else '' }}{% else %}{{ v if v is not none else '' }}{% endif %}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ cols|length }}" class="e">—</td></tr>{% endfor %}</tbody></table>{%- endmacro -%}
+{%- macro kv(pairs) -%}<table class="kv">{% for p in pairs %}{% if loop.index0 % 2 == 0 %}<tr>{% endif %}<td class="k">{{ p[0] }}</td><td class="v">{{ p[1] }}</td>{% if loop.index0 % 2 == 1 or loop.last %}</tr>{% endif %}{% endfor %}</table>{%- endmacro -%}
+{%- macro sec(t) -%}<div class="sec">{{ t }}</div>{%- endmacro -%}
+{%- macro firmas(lst) -%}<table class="fir"><tr>{% for f in lst %}<td><div class="lin">{{ f }}</div></td>{% endfor %}</tr></table>{%- endmacro -%}
+<style>
+.pmo{font-family:Arial,Helvetica,sans-serif;font-size:10px;color:#111}
+.pmo table{border-collapse:collapse;width:100%}
+.pmo .hd td{vertical-align:middle;padding:2px}
+.pmo .hd .t{font-size:15px;font-weight:bold;text-align:center}
+.pmo .hd .c{font-size:9px;color:#444;text-align:center}
+.pmo .hd .box{border:1.2px solid #333;text-align:center;font-size:10px;padding:6px;width:24%}
+.pmo .bar{background:#3f51a3;color:#fff;padding:4px 6px;margin:8px 0 4px;font-size:10px}
+.pmo .sec{background:#3f51a3;color:#fff;padding:3px 6px;margin:10px 0 3px;font-size:10px;font-weight:bold}
+.pmo .kv td{border:1px solid #c9ced6;padding:3px 5px}
+.pmo .kv .k{background:#f1f3f5;width:22%;color:#333}
+.pmo .g th{background:#e8ebf3;border:1px solid #b8bfcc;padding:3px 4px;font-weight:bold;font-size:9px;text-align:left}
+.pmo .g td{border:1px solid #c9ced6;padding:2px 4px;font-size:9px;vertical-align:top}
+.pmo .n{text-align:right;white-space:nowrap}
+.pmo .e{text-align:center;color:#888}
+.pmo .sem{font-weight:bold;padding:1px 5px;border-radius:3px}
+.pmo .sem.verde{background:#e7f4ec;color:#1f5f3d}.pmo .sem.amarillo,.pmo .sem.ámbar{background:#fff4e5;color:#8a4b0b}.pmo .sem.rojo{background:#fdecec;color:#b42318}
+.pmo .txt{border:1px solid #c9ced6;padding:5px;min-height:24px;white-space:pre-wrap}
+.pmo .fir td{text-align:center;padding-top:46px;font-size:9.5px}.pmo .fir .lin{border-top:1px solid #333;margin:0 14px;padding-top:3px}
+.pmo .pie{font-size:8px;color:#777;margin-top:8px;text-align:right}
+.pmo .borr{color:#b42318;font-weight:bold;text-align:center;border:1px dashed #b42318;padding:3px;margin-bottom:5px}
+</style>
+<div class="pmo">
+{%- if doc.docstatus == 0 and doc.meta.is_submittable -%}<div class="borr">BORRADOR</div>{%- endif -%}
+<table class="hd"><tr><td style="width:28%"><img src="/files/metasil-logo.png" style="max-height:52px;max-width:210px"></td><td><div class="t">ACTA DE ENTREGA Y CONFORMIDAD</div><div class="c">MS-PMO-PR-02-F-10 · Rev. 01 · METASIL S.A.C.</div></td><td class="box">N° <b>{{ doc.name }}</b></td></tr></table>
+{%- if ot -%}<div class="bar">OT <b>{{ ot.project_name }}</b>{% if ot.metasil_tipo_ot %} · {{ ot.metasil_tipo_ot }}{% endif %}{% if ot.customer %} · Cliente: {{ ot.customer }}{% endif %}{% if ot.metasil_linea %} · Línea {{ ot.metasil_linea }}{% endif %}</div>{%- endif -%}
+
+{{ kv([("N°", doc.numero), ("Tipo de entrega", doc.tipo), ("Entrega a", doc.entrega_a or ""), ("Fecha de entrega", fd(doc.fecha_entrega)), ("Conformidad", doc.conformidad or "pendiente"), ("Fecha de conformidad", fd(doc.fecha_conformidad)), ("Recibe", (doc.receptor_nombre or "") ~ " · " ~ (doc.receptor_cargo or "")), ("Garantía hasta", fd(doc.garantia_hasta))]) }}
+{{ sec("Entregables") }}{{ tb(doc.entregables|selectattr("esta_acta")|list if (doc.entregables|selectattr("esta_acta")|list) else doc.entregables, [("codigo","Código","t"),("descripcion","Entregable","t"),("unidad","Und","t"),("contratado","Contratado","n"),("anterior","Antes","n"),("esta_acta","Esta acta","n"),("acumulado","Acumulado","n"),("protocolo_liberado","Protocolo","t"),("recepcion","Recepción","t")]) }}
+{{ sec("Observaciones (punch list)") }}{{ tb(doc.observaciones, [("clase","Clase","t"),("descripcion","Observación","t"),("atribuible","Atribuible","t"),("responsable","Responsable","t"),("plazo","Plazo","d"),("levantada","Levantada","d"),("estado","Estado","t")]) }}
+{{ sec("Documentos de cierre · dossier: " ~ (doc.dossier_aplica or "")) }}{{ tb(doc.documentos, [("documento","Documento","t"),("entregado","Entregado","c"),("fecha_comprometida","Comprometido","d")]) }}
+{{ firmas(["Entrega · METASIL", "Recibe · " ~ ("OT madre" if doc.entrega_a == "OT madre" else "Cliente")]) }}
+{%- if doc.tipo == "Total" and doc.entrega_a != "OT madre" -%}
+<div style="page-break-before:always"></div>
+<table class="hd"><tr><td style="width:28%"><img src="/files/metasil-logo.png" style="max-height:52px"></td><td><div class="t">CONSTANCIA DE CONFORMIDAD</div><div class="c">MS-PMO-PR-02-F-10 · Constancia</div></td><td class="box">{{ doc.name }}</td></tr></table>
+<p style="font-size:11px;line-height:1.6;margin-top:14px">El cliente <b>{{ ot.customer if ot else "" }}</b> deja constancia de que METASIL S.A.C. (RUC 20601154464) ejecutó y entregó a su conformidad los trabajos de la orden <b>{{ ot.project_name if ot else "" }}</b>.</p>
+{{ kv([("Monto contratado", fn(doc.monto_contratado)), ("Cambios aprobados", fn(doc.cambios_aprobados)), ("Monto final", "<b>" ~ fn(doc.monto_final) ~ "</b>"), ("Inicio", fd(doc.inicio_obra)), ("Término contractual vigente", fd(doc.termino_vigente)), ("Fecha de entrega", fd(doc.fecha_entrega)), ("Días después del término", doc.dias_despues_termino or 0), ("Conformidad", doc.conformidad or "")]) }}
+{{ firmas(["Representante del cliente (nombre, cargo y firma)", "METASIL S.A.C."]) }}
+{%- endif -%}
+<div class="pie">Impreso desde el ERP METASIL · {{ frappe.utils.now()[:16] }}</div></div>

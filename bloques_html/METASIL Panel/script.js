@@ -1,0 +1,2 @@
+// METASIL: pliega una sola vez el panel lateral de texto en cada navegador (la navegación va por la columna de íconos bajo la E).
+(function(){try{if(localStorage.getItem('metasil-panel-v1'))return;var n=0;var go=function(){var sb=frappe.app&&frappe.app.sidebar;if(sb&&sb.wrapper){if(sb.sidebar_expanded)sb.close();localStorage.setItem('metasil-panel-v1','1');}else if(n++<20)setTimeout(go,250);};go();}catch(e){}})();

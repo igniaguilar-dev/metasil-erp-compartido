@@ -1,0 +1,111 @@
+[
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocField",
+  "field_name": "base_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-base_rounded_total-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocField",
+  "field_name": "base_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-base_rounded_total-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocField",
+  "field_name": "disable_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-disable_rounded_total-default",
+  "property": "default",
+  "property_type": "Text",
+  "value": "0"
+ },
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocField",
+  "field_name": "in_words",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-in_words-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocField",
+  "field_name": "in_words",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-in_words-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocType",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-main-default_print_format",
+  "property": "default_print_format",
+  "property_type": "Link",
+  "value": "Quotation Classic"
+ },
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocField",
+  "field_name": "rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-rounded_total-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocField",
+  "field_name": "rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-rounded_total-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocField",
+  "field_name": "scan_barcode",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-scan_barcode-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Quotation",
+  "doctype_or_field": "DocField",
+  "field_name": "utm_analytics_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Quotation-utm_analytics_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ }
+]

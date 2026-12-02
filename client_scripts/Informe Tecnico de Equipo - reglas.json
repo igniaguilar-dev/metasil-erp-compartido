@@ -1,0 +1,8 @@
+{
+ "dt": "Informe Tecnico de Equipo",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Informe Tecnico de Equipo - reglas",
+ "view": "Form"
+}

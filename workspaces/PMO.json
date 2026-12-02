@@ -1,0 +1,83 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"pmoblk01\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"PMO METASIL\", \"col\": 12}}, {\"id\": \"mspanel1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"METASIL Panel\", \"col\": 12}}]",
+ "custom_blocks": [
+  {
+   "custom_block_name": "PMO METASIL",
+   "doctype": "Workspace Custom Block",
+   "idx": 1,
+   "label": "PMO METASIL",
+   "name": "0pq2g23pt5",
+   "parent": "PMO",
+   "parentfield": "custom_blocks",
+   "parenttype": "Workspace"
+  },
+  {
+   "custom_block_name": "METASIL Panel",
+   "doctype": "Workspace Custom Block",
+   "idx": 2,
+   "label": "METASIL Panel",
+   "name": "0677mj40nu",
+   "parent": "PMO",
+   "parentfield": "custom_blocks",
+   "parenttype": "Workspace"
+  }
+ ],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "dashboard",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "PMO",
+ "link_type": "DocType",
+ "links": [],
+ "module": "METASIL",
+ "name": "PMO",
+ "number_cards": [],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "doctype": "Has Role",
+   "idx": 1,
+   "name": "0pq21qdcr9",
+   "parent": "PMO",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "PMO"
+  },
+  {
+   "doctype": "Has Role",
+   "idx": 2,
+   "name": "0pq2f77tfd",
+   "parent": "PMO",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "System Manager"
+  },
+  {
+   "doctype": "Has Role",
+   "idx": 3,
+   "name": "0pq2roef42",
+   "parent": "PMO",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "Gerencia General"
+  },
+  {
+   "doctype": "Has Role",
+   "idx": 4,
+   "name": "0pq2dnee8p",
+   "parent": "PMO",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "Projects Manager"
+  }
+ ],
+ "sequence_id": 4.5,
+ "shortcuts": [],
+ "standard": 0,
+ "title": "PMO",
+ "type": "Workspace"
+}

@@ -1,0 +1,89 @@
+[
+ {
+  "doc_type": "POS Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "accounting_dimensions_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Invoice-accounting_dimensions_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "POS Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "loyalty_points_redemption",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Invoice-loyalty_points_redemption-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "POS Invoice",
+  "doctype_or_field": "DocType",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Invoice-main-default_print_format",
+  "property": "default_print_format",
+  "property_type": "Link",
+  "value": "POS Invoice Classic"
+ },
+ {
+  "doc_type": "POS Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "sales_team_section_break",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Invoice-sales_team_section_break-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "POS Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "scan_barcode",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Invoice-scan_barcode-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "POS Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "section_break2",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Invoice-section_break2-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "POS Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "subscription_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Invoice-subscription_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "POS Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "utm_analytics_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Invoice-utm_analytics_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ }
+]

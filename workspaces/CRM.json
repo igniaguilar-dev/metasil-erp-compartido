@@ -1,0 +1,65 @@
+{
+ "charts": [
+  {
+   "chart_name": "Incoming Leads",
+   "doctype": "Workspace Chart",
+   "idx": 1,
+   "label": "Incoming Leads",
+   "name": "gpi8quk1hi",
+   "parent": "CRM",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  }
+ ],
+ "content": "[{\"id\": \"5df9733229\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Incoming Leads\", \"col\": 12}}, {\"id\": \"1f47c95d4e\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Opportunity\", \"col\": 4}}, {\"id\": \"9a0668d938\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"New Lead (Last 1 Month)\", \"col\": 4}}, {\"id\": \"096cbb7b12\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Won Opportunity (Last 1 Month)\", \"col\": 4}}]",
+ "custom_blocks": [],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "handshake",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "CRM",
+ "links": [],
+ "module": "CRM",
+ "name": "CRM",
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 1,
+   "label": "Open Opportunity",
+   "name": "gpiif1o8fb",
+   "number_card_name": "Open Opportunity",
+   "parent": "CRM",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 2,
+   "label": "New Lead (Last 1 Month)",
+   "name": "gpi7r0h23h",
+   "number_card_name": "New Lead (Last 1 Month)",
+   "parent": "CRM",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 3,
+   "label": "Won Opportunity (Last 1 Month)",
+   "name": "gpilh0i6j6",
+   "number_card_name": "Won Opportunity (Last 1 Month)",
+   "parent": "CRM",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  }
+ ],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 17,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "CRM",
+ "type": "Workspace"
+}

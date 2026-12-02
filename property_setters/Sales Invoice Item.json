@@ -1,0 +1,56 @@
+[
+ {
+  "doc_type": "Sales Invoice Item",
+  "doctype_or_field": "DocField",
+  "field_name": "accounting_dimensions_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice Item-accounting_dimensions_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Sales Invoice Item",
+  "doctype_or_field": "DocField",
+  "field_name": "barcode",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice Item-barcode-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice Item",
+  "doctype_or_field": "DocField",
+  "field_name": "discount_account",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice Item-discount_account-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Sales Invoice Item",
+  "doctype_or_field": "DocField",
+  "field_name": "discount_account",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice Item-discount_account-mandatory_depends_on",
+  "property": "mandatory_depends_on",
+  "property_type": "Code"
+ },
+ {
+  "doc_type": "Sales Invoice Item",
+  "doctype_or_field": "DocField",
+  "field_name": "discount_and_margin",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice Item-discount_and_margin-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ }
+]

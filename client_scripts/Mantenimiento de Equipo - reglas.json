@@ -1,0 +1,8 @@
+{
+ "dt": "Mantenimiento de Equipo",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Mantenimiento de Equipo - reglas",
+ "view": "Form"
+}

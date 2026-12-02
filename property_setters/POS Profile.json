@@ -1,0 +1,24 @@
+[
+ {
+  "doc_type": "POS Profile",
+  "doctype_or_field": "DocField",
+  "field_name": "accounting_dimensions_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Profile-accounting_dimensions_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "POS Profile",
+  "doctype_or_field": "DocField",
+  "field_name": "utm_analytics_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "POS Profile-utm_analytics_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ }
+]

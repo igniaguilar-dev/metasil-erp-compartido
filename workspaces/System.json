@@ -1,0 +1,77 @@
+{
+ "charts": [
+  {
+   "chart_name": "Background Job Activity",
+   "doctype": "Workspace Chart",
+   "idx": 1,
+   "label": "Background Job Activity",
+   "name": "gj375cg3j6",
+   "parent": "System",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  },
+  {
+   "chart_name": "Notifications By Type",
+   "doctype": "Workspace Chart",
+   "idx": 2,
+   "label": "Notifications By Type",
+   "name": "gj31b1uur0",
+   "parent": "System",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  }
+ ],
+ "content": "[{\"id\": \"kQ2rY7nD4t\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Error Logs\", \"col\": 4}}, {\"id\": \"pV6mL0sJ8w\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Scheduled Jobs\", \"col\": 4}}, {\"id\": \"zR3xB5hK9q\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Failed Scheduled Jobs\", \"col\": 4}}, {\"id\": \"nF1cW4gT7y\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Background Job Activity\", \"col\": 12}}, {\"id\": \"aD8jP2vN6u\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Notifications By Type\", \"col\": 12}}]",
+ "custom_blocks": [],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "monitor-check",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "System",
+ "link_type": "DocType",
+ "links": [],
+ "module": "System",
+ "name": "System",
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 1,
+   "label": "Error Logs",
+   "name": "gj3k3e99a0",
+   "number_card_name": "Error Logs",
+   "parent": "System",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 2,
+   "label": "Scheduled Jobs",
+   "name": "gj3oj40k5n",
+   "number_card_name": "Scheduled Jobs",
+   "parent": "System",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 3,
+   "label": "Failed Scheduled Jobs",
+   "name": "gj3q4sdrr4",
+   "number_card_name": "Failed Scheduled Jobs",
+   "parent": "System",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  }
+ ],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 55,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "System",
+ "type": "Workspace"
+}

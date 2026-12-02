@@ -1,0 +1,307 @@
+{
+ "charts": [
+  {
+   "chart_name": "Profit and Loss",
+   "doctype": "Workspace Chart",
+   "idx": 1,
+   "label": "Profit and Loss",
+   "name": "jmio1rbnvu",
+   "parent": "Home",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  },
+  {
+   "chart_name": "Bank Balance",
+   "doctype": "Workspace Chart",
+   "idx": 2,
+   "label": "Bank Balance",
+   "name": "jmiq5ug40n",
+   "parent": "Home",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  }
+ ],
+ "content": "[{\"id\": \"5e7b1c9a2f\", \"type\": \"onboarding\", \"data\": {\"onboarding_name\": \"Organization Onboarding\", \"col\": 12}}, {\"id\": \"fac009a082\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Sales Invoice\", \"col\": 4}}, {\"id\": \"533dc0542e\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Purchase Invoice\", \"col\": 4}}, {\"id\": \"4638988c49\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Payment Entry\", \"col\": 4}}, {\"id\": \"20557a312b\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Journal Entry\", \"col\": 4}}, {\"id\": \"b9406c4357\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Customer\", \"col\": 4}}, {\"id\": \"fc03efe15d\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Item\", \"col\": 4}}, {\"id\": \"797d6b3896\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Profit and Loss\", \"col\": 6}}, {\"id\": \"1a85949964\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Bank Balance\", \"col\": 6}}, {\"id\": \"bd346165a6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Sales Invoiced\", \"col\": 3}}, {\"id\": \"41f3adf6cb\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Payments Received\", \"col\": 3}}, {\"id\": \"5b9152da66\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchases Billed\", \"col\": 3}}, {\"id\": \"7fa5abc743\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Payments Made\", \"col\": 3}}, {\"id\": \"9a06eaa371\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Orders to Deliver\", \"col\": 3}}, {\"id\": \"99d7a45382\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Orders to Bill\", \"col\": 3}}, {\"id\": \"9e1ca01561\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchases to Receive\", \"col\": 3}}, {\"id\": \"2a88d0358a\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Purchases to Bill\", \"col\": 3}}, {\"id\": \"cf2ae48212\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Customers\", \"col\": 3}}, {\"id\": \"d3aa04bef5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Suppliers\", \"col\": 3}}, {\"id\": \"a02126731c\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Active Items\", \"col\": 3}}, {\"id\": \"ba3943fb2d\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Stock Value\", \"col\": 3}}, {\"id\": \"7a685db9e4\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Overdue Sales Invoices\", \"col\": 6}}, {\"id\": \"109830feff\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Open ToDos\", \"col\": 6}}, {\"id\": \"41747c2d40\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Users\", \"col\": 4}}, {\"id\": \"f28c9b0a3b\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Error Logs\", \"col\": 4}}, {\"id\": \"efa30716f3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Failed Scheduled Jobs\", \"col\": 4}}]",
+ "custom_blocks": [],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "house",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Home",
+ "links": [],
+ "module": "Setup",
+ "name": "Home",
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 1,
+   "label": "Sales Invoiced",
+   "name": "jmibhmldqe",
+   "number_card_name": "Total Outgoing Bills",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 2,
+   "label": "Payments Received",
+   "name": "jmi83pcjfk",
+   "number_card_name": "Total Incoming Payment",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 3,
+   "label": "Purchases Billed",
+   "name": "jmifq5v8nn",
+   "number_card_name": "Total Incoming Bills",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 4,
+   "label": "Payments Made",
+   "name": "jmibeja3rd",
+   "number_card_name": "Total Outgoing Payment",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 5,
+   "label": "Orders to Deliver",
+   "name": "jmicg41d0b",
+   "number_card_name": "Sales Orders to Deliver",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 6,
+   "label": "Orders to Bill",
+   "name": "jmi8bubpra",
+   "number_card_name": "Sales Orders to Bill",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 7,
+   "label": "Purchases to Receive",
+   "name": "jmi3p8vnnd",
+   "number_card_name": "Purchase Orders to Receive",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 8,
+   "label": "Purchases to Bill",
+   "name": "jmiuervtqe",
+   "number_card_name": "Purchase Orders to Bill",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 9,
+   "label": "Active Customers",
+   "name": "jmisi6ico4",
+   "number_card_name": "Active Customers",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 10,
+   "label": "Active Suppliers",
+   "name": "jmircsiumq",
+   "number_card_name": "Active Suppliers",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 11,
+   "label": "Total Active Items",
+   "name": "jmiin82307",
+   "number_card_name": "Total Active Items",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 12,
+   "label": "Total Stock Value",
+   "name": "jmipaof5df",
+   "number_card_name": "Total Stock Value",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 13,
+   "label": "Users",
+   "name": "jmir8qe5ah",
+   "number_card_name": "Users",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 14,
+   "label": "Error Logs",
+   "name": "jmig7k4t6m",
+   "number_card_name": "Error Logs",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 15,
+   "label": "Failed Scheduled Jobs",
+   "name": "jmih0fops2",
+   "number_card_name": "Failed Scheduled Jobs",
+   "parent": "Home",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  }
+ ],
+ "public": 1,
+ "quick_lists": [
+  {
+   "doctype": "Workspace Quick List",
+   "document_type": "Sales Invoice",
+   "idx": 1,
+   "label": "Overdue Sales Invoices",
+   "name": "jmib23rvu0",
+   "parent": "Home",
+   "parentfield": "quick_lists",
+   "parenttype": "Workspace",
+   "quick_list_filter": "{\"status\":[\"=\",\"Overdue\"]}"
+  },
+  {
+   "doctype": "Workspace Quick List",
+   "document_type": "ToDo",
+   "idx": 2,
+   "label": "Open ToDos",
+   "name": "jmi1d7dpep",
+   "parent": "Home",
+   "parentfield": "quick_lists",
+   "parenttype": "Workspace",
+   "quick_list_filter": "{\"status\":[\"=\",\"Open\"]}"
+  }
+ ],
+ "roles": [
+  {
+   "doctype": "Has Role",
+   "idx": 1,
+   "name": "jmi1644j83",
+   "parent": "Home",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "Desk User"
+  }
+ ],
+ "sequence_id": 1,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "doctype": "Workspace Shortcut",
+   "idx": 1,
+   "label": "New Sales Invoice",
+   "link_to": "Sales Invoice",
+   "name": "jmiak26co9",
+   "parent": "Home",
+   "parentfield": "shortcuts",
+   "parenttype": "Workspace",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "doctype": "Workspace Shortcut",
+   "idx": 2,
+   "label": "New Purchase Invoice",
+   "link_to": "Purchase Invoice",
+   "name": "jmiec817mr",
+   "parent": "Home",
+   "parentfield": "shortcuts",
+   "parenttype": "Workspace",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "doctype": "Workspace Shortcut",
+   "idx": 3,
+   "label": "New Payment Entry",
+   "link_to": "Payment Entry",
+   "name": "jmiqgs5rm4",
+   "parent": "Home",
+   "parentfield": "shortcuts",
+   "parenttype": "Workspace",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "doctype": "Workspace Shortcut",
+   "idx": 4,
+   "label": "New Journal Entry",
+   "link_to": "Journal Entry",
+   "name": "jmigne3iqt",
+   "parent": "Home",
+   "parentfield": "shortcuts",
+   "parenttype": "Workspace",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "doctype": "Workspace Shortcut",
+   "idx": 5,
+   "label": "New Customer",
+   "link_to": "Customer",
+   "name": "jmi6viid9g",
+   "parent": "Home",
+   "parentfield": "shortcuts",
+   "parenttype": "Workspace",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "doctype": "Workspace Shortcut",
+   "idx": 6,
+   "label": "New Item",
+   "link_to": "Item",
+   "name": "jmieue2dk5",
+   "parent": "Home",
+   "parentfield": "shortcuts",
+   "parenttype": "Workspace",
+   "type": "DocType"
+  }
+ ],
+ "standard": 1,
+ "title": "Home",
+ "type": "Workspace"
+}

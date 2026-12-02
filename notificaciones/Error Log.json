@@ -1,0 +1,31 @@
+{
+ "attach_print": 0,
+ "channel": "Email",
+ "condition_type": "Python",
+ "days_in_advance": 0,
+ "doctype": "Notification",
+ "document_type": "Error Log",
+ "enabled": 0,
+ "event": "New",
+ "idx": 0,
+ "is_standard": 0,
+ "message": "{% set error_lines = (doc.error or \"\").split('\\n') %}\n{% set first_lines = 10 %}\n{% set last_lines = 15 %}\n{% set max_lines = first_lines + last_lines %}\n{% set total_lines = error_lines | length %}\n{% set needs_truncation = total_lines > max_lines %}\n\n<table class=\"email-header\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"100%\">\n    <tr>\n        <td>\n            <h1 class=\"email-header-title\">\n                Error Log\n            </h1>\n        </td>\n    </tr>\n</table>\n\n<table class=\"table table-bordered\" width=\"100%\">\n    <tr>\n        <td class=\"text-bold\" style=\"background: #f8f8f8; width: 120px;\">Site</td>\n        <td><a href=\"{{ frappe.utils.get_url() }}\">{{ frappe.utils.get_url() }}</a></td>\n    </tr>\n    <tr>\n        <td class=\"text-bold\" style=\"background: #f8f8f8;\">Error ID</td>\n        <td>{{ frappe.utils.get_link_to_form(\"Error Log\", doc.name, doc.name) }}</td>\n    </tr>\n    <tr>\n        <td class=\"text-bold\" style=\"background: #f8f8f8;\">Title</td>\n        <td>{{ doc.method or \"N/A\" }}</td>\n    </tr>\n    <tr>\n        <td class=\"text-bold\" style=\"background: #f8f8f8;\">Logged At</td>\n        <td>{{ frappe.utils.format_datetime(doc.creation) }}</td>\n    </tr>\n    {% if doc.reference_doctype and doc.reference_name %}\n    <tr>\n        <td class=\"text-bold\" style=\"background: #f8f8f8;\">Reference</td>\n        <td>{{ frappe.utils.get_link_to_form(doc.reference_doctype, doc.reference_name) }}</td>\n    </tr>\n    {% endif %}\n</table>\n\n<div style=\"margin-top: 20px;\">\n    <div class=\"text-medium text-bold\">\n        Error Details\n        {% if needs_truncation %}\n        <span class=\"text-muted\" style=\"font-weight: normal;\"> ({{ max_lines }} of {{ total_lines }} lines)</span>\n        {% endif %}\n    </div>\n    <div class=\"gray-container\" style=\"margin-top: 8px;\">\n        <pre class=\"text-small\" style=\"margin: 0; white-space: pre-wrap; word-wrap: break-word;\">{% if needs_truncation %}{{ error_lines[:first_lines] | join('\\n') }}\n\n<span class=\"text-muted\" style=\"font-style: italic;\">... {{ total_lines - max_lines }} lines omitted ...</span>\n\n{{ error_lines[-last_lines:] | join('\\n') }}{% else %}{{ error_lines | join('\\n') }}{% endif %}</pre>\n    </div>\n</div>\n\n<div class=\"more-info\">\n    <a href=\"{{ frappe.utils.get_url_to_form('Error Log', doc.name) }}\" class=\"btn btn-primary\">View Error Log</a>\n</div>\n\n<p class=\"text-muted text-small\" style=\"margin-top: 20px;\">\n    This is an automated notification from {{ frappe.utils.get_host_name() }}.\n</p>",
+ "message_type": "HTML",
+ "minutes_offset": 0,
+ "name": "Error Log",
+ "notification_type": "Alert",
+ "recipients": [
+  {
+   "doctype": "Notification Recipient",
+   "idx": 1,
+   "name": "gjtpbqh8kj",
+   "parent": "Error Log",
+   "parentfield": "recipients",
+   "parenttype": "Notification",
+   "receiver_by_role": "System Manager"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "[Error] {{ doc.method }}"
+}

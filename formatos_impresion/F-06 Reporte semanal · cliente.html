@@ -1,0 +1,43 @@
+{%- set ot = frappe.db.get_value("Project", doc.ot, ["project_name", "customer", "metasil_linea", "metasil_tipo_ot"], as_dict=1) if doc.get("ot") else none -%}
+{%- macro fd(v) -%}{%- if v -%}{%- set s = v|string -%}{{ s[8:10] }}.{{ s[5:7] }}.{{ s[0:4] }}{%- endif -%}{%- endmacro -%}
+{%- macro fn(v, d=2) -%}{{ ("{:,.%df}" % d).format(v or 0) }}{%- endmacro -%}
+{%- macro sem(s) -%}{%- if s -%}<span class="sem {{ s|lower }}">{{ s }}</span>{%- else -%}—{%- endif -%}{%- endmacro -%}
+{%- macro tb(rows, cols) -%}<table class="g"><thead><tr>{% for c in cols %}<th class="{{ 'n' if c[2] in ['n','p','i'] else '' }}">{{ c[1] }}</th>{% endfor %}</tr></thead><tbody>{% for r in rows %}<tr>{% for c in cols %}{% set v = r.get(c[0]) %}<td class="{{ 'n' if c[2] in ['n','p','i'] else '' }}">{% if c[2] == 'n' %}{{ fn(v) }}{% elif c[2] == 'i' %}{{ fn(v, 0) }}{% elif c[2] == 'p' %}{{ fn(v, 1) }} %{% elif c[2] == 'd' %}{{ fd(v) }}{% elif c[2] == 'c' %}{{ '✔' if v else '' }}{% else %}{{ v if v is not none else '' }}{% endif %}</td>{% endfor %}</tr>{% else %}<tr><td colspan="{{ cols|length }}" class="e">—</td></tr>{% endfor %}</tbody></table>{%- endmacro -%}
+{%- macro kv(pairs) -%}<table class="kv">{% for p in pairs %}{% if loop.index0 % 2 == 0 %}<tr>{% endif %}<td class="k">{{ p[0] }}</td><td class="v">{{ p[1] }}</td>{% if loop.index0 % 2 == 1 or loop.last %}</tr>{% endif %}{% endfor %}</table>{%- endmacro -%}
+{%- macro sec(t) -%}<div class="sec">{{ t }}</div>{%- endmacro -%}
+{%- macro firmas(lst) -%}<table class="fir"><tr>{% for f in lst %}<td><div class="lin">{{ f }}</div></td>{% endfor %}</tr></table>{%- endmacro -%}
+<style>
+.pmo{font-family:Arial,Helvetica,sans-serif;font-size:10px;color:#111}
+.pmo table{border-collapse:collapse;width:100%}
+.pmo .hd td{vertical-align:middle;padding:2px}
+.pmo .hd .t{font-size:15px;font-weight:bold;text-align:center}
+.pmo .hd .c{font-size:9px;color:#444;text-align:center}
+.pmo .hd .box{border:1.2px solid #333;text-align:center;font-size:10px;padding:6px;width:24%}
+.pmo .bar{background:#3f51a3;color:#fff;padding:4px 6px;margin:8px 0 4px;font-size:10px}
+.pmo .sec{background:#3f51a3;color:#fff;padding:3px 6px;margin:10px 0 3px;font-size:10px;font-weight:bold}
+.pmo .kv td{border:1px solid #c9ced6;padding:3px 5px}
+.pmo .kv .k{background:#f1f3f5;width:22%;color:#333}
+.pmo .g th{background:#e8ebf3;border:1px solid #b8bfcc;padding:3px 4px;font-weight:bold;font-size:9px;text-align:left}
+.pmo .g td{border:1px solid #c9ced6;padding:2px 4px;font-size:9px;vertical-align:top}
+.pmo .n{text-align:right;white-space:nowrap}
+.pmo .e{text-align:center;color:#888}
+.pmo .sem{font-weight:bold;padding:1px 5px;border-radius:3px}
+.pmo .sem.verde{background:#e7f4ec;color:#1f5f3d}.pmo .sem.amarillo,.pmo .sem.ámbar{background:#fff4e5;color:#8a4b0b}.pmo .sem.rojo{background:#fdecec;color:#b42318}
+.pmo .txt{border:1px solid #c9ced6;padding:5px;min-height:24px;white-space:pre-wrap}
+.pmo .fir td{text-align:center;padding-top:46px;font-size:9.5px}.pmo .fir .lin{border-top:1px solid #333;margin:0 14px;padding-top:3px}
+.pmo .pie{font-size:8px;color:#777;margin-top:8px;text-align:right}
+.pmo .borr{color:#b42318;font-weight:bold;text-align:center;border:1px dashed #b42318;padding:3px;margin-bottom:5px}
+</style>
+<div class="pmo">
+{%- if doc.docstatus == 0 and doc.meta.is_submittable -%}<div class="borr">BORRADOR</div>{%- endif -%}
+<table class="hd"><tr><td style="width:28%"><img src="/files/metasil-logo.png" style="max-height:52px;max-width:210px"></td><td><div class="t">REPORTE SEMANAL DE AVANCE</div><div class="c">MS-PMO-PR-02-F-06 · Rev. 01 · METASIL S.A.C.</div></td><td class="box">N° <b>{{ doc.name }}</b></td></tr></table>
+{%- if ot -%}<div class="bar">OT <b>{{ ot.project_name }}</b>{% if ot.metasil_tipo_ot %} · {{ ot.metasil_tipo_ot }}{% endif %}{% if ot.customer %} · Cliente: {{ ot.customer }}{% endif %}{% if ot.metasil_linea %} · Línea {{ ot.metasil_linea }}{% endif %}</div>{%- endif -%}
+
+{{ kv([("Corte N°", doc.numero_corte), ("Fecha del corte", fd(doc.fecha_corte)), ("Avance planificado", fn(doc.avance_plan,1) ~ " %"), ("Avance real", fn(doc.avance_real,1) ~ " %"), ("Índice de plazo (SPI)", fn(doc.spi,3)), ("Cumplimiento del programa", fn(doc.ppc,0) ~ " %")]) }}
+{{ sec("Programa: semana ejecutada y siguiente") }}
+{{ tb(doc.actividades, [("semana","Semana","t"),("actividad","Actividad","t"),("fase","Fase","t"),("programado","Programado","n"),("ejecutado","Ejecutado","n"),("cumplida","Cumplida","c"),("causa","Causa","t")]) }}
+{%- if doc.comentario -%}{{ sec("Comentarios") }}<div class="txt">{{ doc.comentario }}</div>{%- endif -%}
+{{ sec("Restricciones del cliente y decisiones pendientes") }}<div class="txt">{{ doc.restricciones_abiertas or "—" }}</div>
+{{ tb(doc.decisiones, [("decision","Decisión","t"),("a_quien","A quién","t"),("fecha","Fecha límite","d")]) }}
+{{ firmas(["Responsable de la orden · METASIL", "Recibido · Cliente"]) }}
+<div class="pie">Impreso desde el ERP METASIL · {{ frappe.utils.now()[:16] }}</div></div>

@@ -1,0 +1,8 @@
+{
+ "dt": "Analisis de Bases",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Analisis de Bases - reglas",
+ "view": "Form"
+}

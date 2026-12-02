@@ -1,0 +1,24 @@
+[
+ {
+  "doc_type": "Propuesta",
+  "doctype_or_field": "DocField",
+  "field_name": "estado_comercial",
+  "idx": 0,
+  "is_system_generated": 0,
+  "name": "Propuesta-estado_comercial-options",
+  "property": "options",
+  "property_type": "Text",
+  "value": "Oportunidad\nEn presupuesto\nEn aprobación\nEmitida\nGanada\nPerdida\nReemplazada"
+ },
+ {
+  "doc_type": "Propuesta",
+  "doctype_or_field": "DocField",
+  "field_name": "tipo_proyecto",
+  "idx": 0,
+  "is_system_generated": 0,
+  "name": "Propuesta-tipo_proyecto-options",
+  "property": "options",
+  "property_type": "Text",
+  "value": "\nEPC\nOPE\nFAB\nING\nINV"
+ }
+]

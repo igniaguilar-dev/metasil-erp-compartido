@@ -1,0 +1,8 @@
+{
+ "dt": "Liquidacion OT",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Liquidacion OT - reglas PMO",
+ "view": "Form"
+}

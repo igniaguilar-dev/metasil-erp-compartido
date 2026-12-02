@@ -1,0 +1,46 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"spblk01\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Status de Procura METASIL\", \"col\": 12}}, {\"id\": \"mspanel1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"METASIL Panel\", \"col\": 12}}]",
+ "custom_blocks": [
+  {
+   "custom_block_name": "Status de Procura METASIL",
+   "doctype": "Workspace Custom Block",
+   "idx": 1,
+   "label": "Status de Procura METASIL",
+   "name": "cmrj47ljb9",
+   "parent": "Logistica",
+   "parentfield": "custom_blocks",
+   "parenttype": "Workspace"
+  },
+  {
+   "custom_block_name": "METASIL Panel",
+   "doctype": "Workspace Custom Block",
+   "idx": 2,
+   "label": "METASIL Panel",
+   "name": "c67cg9mfe0",
+   "parent": "Logistica",
+   "parentfield": "custom_blocks",
+   "parenttype": "Workspace"
+  }
+ ],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "buying",
+ "idx": 0,
+ "indicator_color": "blue",
+ "is_hidden": 0,
+ "label": "Logistica",
+ "link_type": "DocType",
+ "links": [],
+ "module": "METASIL",
+ "name": "Logistica",
+ "number_cards": [],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 6,
+ "shortcuts": [],
+ "standard": 0,
+ "title": "Logística",
+ "type": "Workspace"
+}

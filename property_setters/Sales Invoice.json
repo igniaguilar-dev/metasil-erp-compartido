@@ -1,0 +1,220 @@
+[
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "accounting_dimensions_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-accounting_dimensions_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "additional_discount_account",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-additional_discount_account-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "additional_discount_account",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-additional_discount_account-mandatory_depends_on",
+  "property": "mandatory_depends_on",
+  "property_type": "Code"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "additional_discount_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-additional_discount_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "base_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-base_rounded_total-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "base_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-base_rounded_total-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "commission_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-commission_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "disable_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-disable_rounded_total-default",
+  "property": "default",
+  "property_type": "Text",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "in_words",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-in_words-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "in_words",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-in_words-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "loyalty_points_redemption",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-loyalty_points_redemption-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocType",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-main-default_print_format",
+  "property": "default_print_format",
+  "property_type": "Link",
+  "value": "Sales Invoice Classic"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-rounded_total-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-rounded_total-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "sales_team_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-sales_team_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "scan_barcode",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-scan_barcode-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "subscription_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-subscription_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "tax_id",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-tax_id-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "tax_id",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-tax_id-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype_or_field": "DocField",
+  "field_name": "utm_analytics_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Sales Invoice-utm_analytics_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ }
+]

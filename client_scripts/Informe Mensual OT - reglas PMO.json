@@ -1,0 +1,8 @@
+{
+ "dt": "Informe Mensual OT",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Informe Mensual OT - reglas PMO",
+ "view": "Form"
+}

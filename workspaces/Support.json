@@ -1,0 +1,65 @@
+{
+ "charts": [
+  {
+   "chart_name": "Issues Opened",
+   "doctype": "Workspace Chart",
+   "idx": 1,
+   "label": "Issues Opened",
+   "name": "gvouu6hcvq",
+   "parent": "Support",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  }
+ ],
+ "content": "[{\"id\": \"729b633ade\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Issues Opened\", \"col\": 12}}, {\"id\": \"160ec56bec\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Issues\", \"col\": 4}}, {\"id\": \"104a187e86\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Issues\", \"col\": 4}}, {\"id\": \"7f4c92f841\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Resolved Issues\", \"col\": 4}}]",
+ "custom_blocks": [],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "headset",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Support",
+ "links": [],
+ "module": "Support",
+ "name": "Support",
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 1,
+   "label": "Open Issues",
+   "name": "gvo7ackr80",
+   "number_card_name": "Open Issues",
+   "parent": "Support",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 2,
+   "label": "Overdue Issues",
+   "name": "gvovuadm7j",
+   "number_card_name": "Overdue Issues",
+   "parent": "Support",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 3,
+   "label": "Resolved Issues",
+   "name": "gvoqm5thml",
+   "number_card_name": "Resolved Issues",
+   "parent": "Support",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  }
+ ],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 12,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "Support",
+ "type": "Workspace"
+}

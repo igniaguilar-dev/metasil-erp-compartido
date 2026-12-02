@@ -1,0 +1,68 @@
+{
+ "charts": [
+  {
+   "chart_name": "Bank Balance",
+   "doctype": "Workspace Chart",
+   "idx": 1,
+   "label": "Bank Balance",
+   "name": "gou9tqubvr",
+   "parent": "Payments",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  }
+ ],
+ "content": "[{\"id\": \"8ad97059fb\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Bank Balance\", \"col\": 12}}, {\"id\": \"0290c3d3fb\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Incoming Payment\", \"col\": 4}}, {\"id\": \"4751e5b274\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Outgoing Payment\", \"col\": 4}}, {\"id\": \"4852db07c3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Outgoing Bills\", \"col\": 4}}]",
+ "custom_blocks": [],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "receipt-text",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Payments",
+ "link_type": "DocType",
+ "links": [],
+ "module": "Accounts",
+ "module_onboarding": "Accounting Onboarding",
+ "name": "Payments",
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 1,
+   "label": "Total Incoming Payment",
+   "name": "gouht17p9h",
+   "number_card_name": "Total Incoming Payment",
+   "parent": "Payments",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 2,
+   "label": "Total Outgoing Payment",
+   "name": "gou05eiq98",
+   "number_card_name": "Total Outgoing Payment",
+   "parent": "Payments",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 3,
+   "label": "Total Outgoing Bills",
+   "name": "gouqlj8qbd",
+   "number_card_name": "Total Outgoing Bills",
+   "parent": "Payments",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  }
+ ],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 3,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "Payments",
+ "type": "Workspace"
+}

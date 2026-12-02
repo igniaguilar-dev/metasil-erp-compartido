@@ -1,0 +1,92 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"rhblk01\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Recursos Humanos METASIL\", \"col\": 12}}, {\"id\": \"mspanel1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"METASIL Panel\", \"col\": 12}}]",
+ "custom_blocks": [
+  {
+   "custom_block_name": "Recursos Humanos METASIL",
+   "doctype": "Workspace Custom Block",
+   "idx": 1,
+   "label": "Recursos Humanos METASIL",
+   "name": "8ari03d5ab",
+   "parent": "Recursos Humanos",
+   "parentfield": "custom_blocks",
+   "parenttype": "Workspace"
+  },
+  {
+   "custom_block_name": "METASIL Panel",
+   "doctype": "Workspace Custom Block",
+   "idx": 2,
+   "label": "METASIL Panel",
+   "name": "667jujofa3",
+   "parent": "Recursos Humanos",
+   "parentfield": "custom_blocks",
+   "parenttype": "Workspace"
+  }
+ ],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "users",
+ "idx": 0,
+ "indicator_color": "purple",
+ "is_hidden": 0,
+ "label": "Recursos Humanos",
+ "link_type": "DocType",
+ "links": [],
+ "module": "Recursos Humanos METASIL",
+ "name": "Recursos Humanos",
+ "number_cards": [],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "doctype": "Has Role",
+   "idx": 1,
+   "name": "8ari2c9hsf",
+   "parent": "Recursos Humanos",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "HR Manager"
+  },
+  {
+   "doctype": "Has Role",
+   "idx": 2,
+   "name": "8arivm3rrc",
+   "parent": "Recursos Humanos",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "HR User"
+  },
+  {
+   "doctype": "Has Role",
+   "idx": 3,
+   "name": "8arivkno5l",
+   "parent": "Recursos Humanos",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "Gerencia General"
+  },
+  {
+   "doctype": "Has Role",
+   "idx": 4,
+   "name": "8ari45ek2p",
+   "parent": "Recursos Humanos",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "Accounts Manager"
+  },
+  {
+   "doctype": "Has Role",
+   "idx": 5,
+   "name": "8ari2oab4t",
+   "parent": "Recursos Humanos",
+   "parentfield": "roles",
+   "parenttype": "Workspace",
+   "role": "System Manager"
+  }
+ ],
+ "sequence_id": 3,
+ "shortcuts": [],
+ "standard": 0,
+ "title": "Recursos Humanos",
+ "type": "Workspace"
+}

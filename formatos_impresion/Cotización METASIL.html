@@ -1,0 +1,87 @@
+{%- set c_ruc = frappe.db.get_value('Company', {}, 'tax_id') -%}
+{%- set cli_ruc = frappe.db.get_value('Customer', doc.cliente, 'tax_id') if doc.cliente else '' -%}
+{%- set mon = doc.moneda or 'US$' -%}
+{%- set meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'] -%}
+{%- set f = (doc.fecha_emision or frappe.utils.nowdate()) | string -%}
+{%- set fecha = (f[8:10] | int) ~ ' de ' ~ meses[(f[5:7] | int) - 1] ~ ' de ' ~ f[0:4] -%}
+{%- set fases = {} -%}{%- for x in doc.fases -%}{%- set _ = fases.update({x.codigo: x.nombre}) -%}{%- endfor -%}
+{%- set ns = namespace(sub=0) -%}{%- for r in doc.cuadro -%}{%- set ns.sub = ns.sub + (r.parcial or 0) -%}{%- endfor -%}
+{%- set igvp = (doc.igv if doc.igv is not none else 18) -%}
+{%- macro ph(v, t) -%}{%- if v -%}{{ v }}{%- else -%}<span class="ph">[{{ t }}]</span>{%- endif -%}{%- endmacro -%}
+<style>
+.cot{font-family:'IBM Plex Sans',Arial,sans-serif;color:#16202A;font-size:11.5px;line-height:1.45}
+.cot .hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #16202A;padding-bottom:12px;margin-bottom:14px}
+.cot .em{font-size:17px;font-weight:700;letter-spacing:.03em}
+.cot .mut{color:#3D4853}
+.cot .tt{font-size:15px;font-weight:700;text-align:right}
+.cot .num{font-family:'IBM Plex Mono',monospace;font-size:12.5px;font-weight:600;text-align:right}
+.cot .lb{color:#5B6672;font-size:10px;text-transform:uppercase;letter-spacing:.06em}
+.cot table.g{width:100%;border-collapse:collapse;margin:10px 0}
+.cot table.g td{vertical-align:top;padding:4px 8px 4px 0;width:50%}
+.cot table.it{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px}
+.cot table.it th{background:#16202A;color:#fff;text-align:left;padding:6px 7px;font-weight:600}
+.cot table.it td{padding:4px 7px;border-bottom:1px solid #E6E9ED}
+.cot table.it tr.gr td{background:#EEF1F4;font-weight:700}
+.cot .r{text-align:right;white-space:nowrap}
+.cot table.tot{margin-left:auto;border-collapse:collapse;font-size:12px;min-width:300px;margin-top:8px}
+.cot table.tot td{padding:3px 10px}
+.cot table.tot tr.t td{border-top:2px solid #16202A;font-weight:700;font-size:13px}
+.cot h4{margin:12px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.cot .ph{color:#9A3412}
+.cot .fi{margin-top:36px;display:flex;justify-content:space-between;align-items:flex-end}
+.cot .firma{border-top:1px solid #16202A;padding-top:5px;min-width:220px;font-weight:600}
+.cot .pie{color:#5B6672;font-size:9.5px;text-align:right}
+</style>
+<div class="cot">
+  <div class="hd">
+    <div>
+      <div class="em">METASIL S.A.C.</div>
+      <div class="mut">RUC {{ ph(c_ruc, 'RUC de METASIL') }} · Lima, Perú</div>
+    </div>
+    <div>
+      <div class="tt">COTIZACIÓN</div>
+      <div class="num">{{ doc.expediente }} · Rev. {{ doc.revision }}</div>
+      <div class="mut" style="text-align:right">Lima, {{ fecha }}</div>
+    </div>
+  </div>
+  <table class="g"><tr>
+    <td><div class="lb">Cliente</div><b>{{ doc.cliente or '' }}</b><br>RUC {{ ph(cli_ruc, 'RUC del cliente') }}<br>{{ doc.lugar or '' }}</td>
+    <td><div class="lb">Atención</div><b>{{ ph(doc.atencion, 'contacto del cliente') }}</b><br>Ref.: {{ ph(doc.ref_cliente, 'N° de RFQ del cliente') }}</td>
+  </tr><tr>
+    <td colspan="2"><div class="lb">Asunto</div><b style="font-size:12.5px">{{ doc.asunto or doc.alcance or '' }}</b></td>
+  </tr></table>
+  <p style="margin:6px 0">De acuerdo con su solicitud, presentamos nuestra propuesta económica para los trabajos indicados. Los precios están expresados en {{ 'dólares americanos' if mon == 'US$' else 'soles' }} y no incluyen IGV.</p>
+  <table class="it">
+    <thead><tr><th style="width:62px">Ítem</th><th>Descripción</th><th style="width:36px">Und</th><th class="r" style="width:70px">Metrado</th><th class="r" style="width:76px">P.U. {{ mon }}</th><th class="r" style="width:92px">Parcial {{ mon }}</th></tr></thead>
+    <tbody>
+    {%- set ns2 = namespace(g='') -%}
+    {%- for r in doc.cuadro -%}
+      {%- set g = (r.codigo or '').split('.')[0] -%}
+      {%- if g != ns2.g -%}
+        {%- set ns2.g = g -%}
+        {%- set gs = namespace(t=0) -%}{%- for x in doc.cuadro -%}{%- if (x.codigo or '').split('.')[0] == g -%}{%- set gs.t = gs.t + (x.parcial or 0) -%}{%- endif -%}{%- endfor -%}
+        <tr class="gr"><td>{{ g }}</td><td colspan="4">{{ fases.get(g, '') }}</td><td class="r">{{ "{:,.2f}".format(gs.t) }}</td></tr>
+      {%- endif -%}
+      <tr><td>{{ r.codigo }}</td><td>{{ r.descripcion }}</td><td>{{ r.und }}</td><td class="r">{{ "{:,.2f}".format(r.metrado or 0) }}</td><td class="r">{{ "{:,.2f}".format(r.precio_unitario or 0) }}</td><td class="r">{{ "{:,.2f}".format(r.parcial or 0) }}</td></tr>
+    {%- endfor -%}
+    </tbody>
+  </table>
+  <table class="tot">
+    {%- set st = doc.precio_final or (ns.sub + (doc.gg_cliente or 0) + (doc.utilidad_venta or 0)) -%}
+    <tr><td class="mut">Costo directo</td><td class="r">{{ mon }} {{ "{:,.2f}".format(ns.sub) }}</td></tr>
+    <tr><td class="mut">Gastos generales</td><td class="r">{{ mon }} {{ "{:,.2f}".format(doc.gg_cliente or 0) }}</td></tr>
+    <tr><td class="mut">Utilidad</td><td class="r">{{ mon }} {{ "{:,.2f}".format(st - ns.sub - (doc.gg_cliente or 0)) }}</td></tr>
+    <tr style="border-top:1px solid #C9CFD6"><td><b>Subtotal</b></td><td class="r"><b>{{ mon }} {{ "{:,.2f}".format(st) }}</b></td></tr>
+    <tr><td class="mut">IGV {{ "{:,.0f}".format(igvp) }} %</td><td class="r">{{ mon }} {{ "{:,.2f}".format(doc.igv_monto if doc.igv_monto else st * igvp / 100) }}</td></tr>
+    <tr class="t"><td>Total</td><td class="r">{{ mon }} {{ "{:,.2f}".format(doc.precio_con_igv if doc.precio_con_igv else st * (1 + igvp / 100)) }}</td></tr>
+  </table>
+  <h4>Alcance</h4><div class="mut">{{ doc.alcance or '' }}</div>
+  <h4>Exclusiones</h4><div class="mut">{{ ph(doc.exclusiones, 'exclusiones de METASIL, por definir con Gerencia') }}</div>
+  <h4>Condiciones comerciales</h4>
+  <div class="mut">Forma de pago: {{ ph(doc.forma_pago, 'por definir') }}<br>Plazo de ejecución: {% if doc.plazo_ejecucion %}{{ doc.plazo_ejecucion }}{% elif doc.plazo_meses %}{{ "{:,.0f}".format(doc.plazo_meses) }} meses{% else %}<span class="ph">[plazo]</span>{% endif %}<br>Validez de la oferta: {{ ph(doc.validez_oferta, 'días') }}<br>Moneda: {{ 'dólares americanos (US$)' if mon == 'US$' else 'soles (S/)' }}</div>
+  <h4>Garantías y seguros</h4><div class="mut">{{ ph(doc.garantias, 'cartas fianza, pólizas y garantía de los trabajos, según las bases del cliente') }}</div>
+  <div class="fi">
+    <div><div class="firma">{{ ph(doc.firmante, 'Nombre del firmante') }}</div><div class="mut">METASIL S.A.C.</div></div>
+    <div class="pie">Documento generado por METASIL ERP · {{ doc.name }}{% if doc.aprobacion == 'Aprobada' and doc.fecha_aprobacion %} · Rev. {{ doc.revision }} aprobada el {{ frappe.utils.formatdate(doc.fecha_aprobacion) }}{% endif %}</div>
+  </div>
+</div>

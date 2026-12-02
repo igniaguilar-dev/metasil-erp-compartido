@@ -1,0 +1,24 @@
+[
+ {
+  "doc_type": "Item OT",
+  "doctype_or_field": "DocField",
+  "field_name": "codigo",
+  "idx": 0,
+  "is_system_generated": 0,
+  "name": "Item OT-codigo-description",
+  "property": "description",
+  "property_type": "Text",
+  "value": "E## equipo · S## sistema · 00 no atribuible. Nace con el META y no cambia cuando la ingeniería asigna el tag."
+ },
+ {
+  "doc_type": "Item OT",
+  "doctype_or_field": "DocField",
+  "field_name": "ejecuta",
+  "idx": 0,
+  "is_system_generated": 0,
+  "name": "Item OT-ejecuta-options",
+  "property": "options",
+  "property_type": "Text",
+  "value": "\nPROY\nFAB\nING\nINV\nExterno"
+ }
+]

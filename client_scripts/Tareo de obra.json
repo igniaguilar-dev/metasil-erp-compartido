@@ -1,0 +1,8 @@
+{
+ "dt": "Timesheet",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Tareo de obra",
+ "view": "Form"
+}

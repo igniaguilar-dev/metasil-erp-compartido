@@ -1,0 +1,135 @@
+{#- ===== METASIL · Orden de compra (formato 2026-11-16, igual a la OC física firmada) ===== -#}
+{#- Nombres de las firmas: cámbialos aquí si cambian las personas -#}
+{%- set FIRMA_FINANZAS = "Renee Moya" -%}
+{%- set FIRMA_GERENCIA = "Roberto Vargas V." -%}
+{%- set RUC_METASIL = frappe.db.get_value("Company", doc.company, "tax_id") or "20601154464" -%}
+
+{%- macro u(n) -%}{{ ["","UNO","DOS","TRES","CUATRO","CINCO","SEIS","SIETE","OCHO","NUEVE","DIEZ","ONCE","DOCE","TRECE","CATORCE","QUINCE","DIECISEIS","DIECISIETE","DIECIOCHO","DIECINUEVE","VEINTE","VEINTIUNO","VEINTIDOS","VEINTITRES","VEINTICUATRO","VEINTICINCO","VEINTISEIS","VEINTISIETE","VEINTIOCHO","VEINTINUEVE"][n] }}{%- endmacro -%}
+{%- macro dd(n) -%}{%- if n < 30 -%}{{ u(n) }}{%- else -%}{{ ["","","","TREINTA","CUARENTA","CINCUENTA","SESENTA","SETENTA","OCHENTA","NOVENTA"][n // 10] }}{% if n % 10 %} Y {{ u(n % 10) }}{% endif %}{%- endif -%}{%- endmacro -%}
+{%- macro cc(n) -%}{%- if n == 100 -%}CIEN{%- else -%}{{ ["","CIENTO","DOSCIENTOS","TRESCIENTOS","CUATROCIENTOS","QUINIENTOS","SEISCIENTOS","SETECIENTOS","OCHOCIENTOS","NOVECIENTOS"][n // 100] }} {{ dd(n % 100) }}{%- endif -%}{%- endmacro -%}
+{%- macro apoc(s) -%}{%- set s = s | trim -%}{%- if s.endswith("UNO") -%}{{ s[:-1] }}{%- else -%}{{ s }}{%- endif -%}{%- endmacro -%}
+{%- macro letras(n) -%}
+{%- set m = n // 1000000 -%}{%- set t = (n // 1000) % 1000 -%}{%- set r = n % 1000 -%}
+{%- if n == 0 -%}CERO{%- endif -%}
+{%- if m == 1 -%}UN MILLON {% elif m > 1 -%}{{ apoc(cc(m)) }} MILLONES {% endif -%}
+{%- if t == 1 -%}MIL {% elif t > 1 -%}{{ apoc(cc(t)) }} MIL {% endif -%}
+{{ cc(r) }}
+{%- endmacro -%}
+
+{%- set MESES = ["","Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"] -%}
+{%- set f = frappe.utils.getdate(doc.transaction_date) -%}
+{%- set SIM = {"PEN": "S/", "USD": "US$", "EUR": "€"}.get(doc.currency, doc.currency) -%}
+{%- set MON = {"PEN": "Soles", "USD": "Dólares americanos", "EUR": "Euros"}.get(doc.currency, doc.currency) -%}
+{%- set entero = doc.grand_total | int -%}
+{%- set cent = ((doc.grand_total * 100) | round | int) % 100 -%}
+{%- set son = (letras(entero) | replace("  ", " ") | replace("  ", " ") | trim) ~ " CON " ~ ("%02d" | format(cent)) ~ "/100" -%}
+{%- set sup_ruc = frappe.db.get_value("Supplier", doc.supplier, "tax_id") or "" -%}
+{%- set dir = (doc.address_display or "") | replace("<br>", " ") | replace("<br/>", " ") | striptags | trim -%}
+{%- set rqs = [] -%}{%- for it in doc.items -%}{%- if it.material_request and it.material_request not in rqs -%}{%- set _ = rqs.append(it.material_request) -%}{%- endif -%}{%- endfor -%}
+{%- set solicitante = frappe.db.get_value("User", (frappe.db.get_value("Material Request", rqs[0], "owner") if rqs else doc.owner), "full_name") -%}
+{%- set resp_user = doc.metasil_responsable or doc.owner -%}
+{%- set resp_tel = frappe.db.get_value("User", resp_user, "mobile_no") or frappe.db.get_value("User", resp_user, "phone") or "" -%}
+{%- set igv_pct = (doc.taxes[0].rate if doc.taxes else 0) -%}
+
+<style>
+  .ocm { font-family: Arial, Helvetica, sans-serif; font-size: 10.5px; color: #111; }
+  .ocm table { border-collapse: collapse; width: 100%; }
+  .ocm .top td { vertical-align: top; }
+  .ocm .box { border: 1.5px solid #333; text-align: center; padding: 10px 6px; }
+  .ocm .box .ruc { font-size: 13px; }
+  .ocm .box .tit { font-size: 19px; font-weight: bold; margin: 8px 0; }
+  .ocm .box .num { font-size: 14px; }
+  .ocm .fecha { text-align: left; font-size: 11px; margin: 6px 0 14px 0; }
+  .ocm .dat td { padding: 3px 4px; font-size: 11px; vertical-align: top; }
+  .ocm .dat .k { width: 75px; color: #222; }
+  .ocm .it th { background: #3f51a3; color: #fff; font-weight: normal; padding: 5px 4px; border: 1px solid #3f51a3; font-size: 10.5px; }
+  .ocm .it td { border-left: 1px solid #555; border-right: 1px solid #555; padding: 3px 4px; vertical-align: top; font-size: 10.5px; }
+  .ocm .it tr.last td { border-bottom: 1px solid #555; height: 12px; }
+  .ocm .n { text-align: right; white-space: nowrap; }
+  .ocm .ot { font-size: 9.5px; font-weight: bold; }
+  .ocm .tot td { border: 1px solid #555; padding: 4px 6px; font-size: 11px; }
+  .ocm .tot .nb { border: none; }
+  .ocm .firmas td { text-align: center; vertical-align: bottom; padding-top: 70px; font-size: 11px; }
+  .ocm .firmas .lin { border-top: 1px solid #333; margin: 0 18px; padding-top: 3px; }
+  .ocm .tyc p { margin: 0 0 6px 0; }
+  .ocm .borr { color: #c0392b; font-weight: bold; font-size: 12px; text-align: center; border: 1px dashed #c0392b; padding: 4px; margin-bottom: 8px; }
+</style>
+
+<div class="ocm">
+  {%- if doc.docstatus == 0 -%}<div class="borr">BORRADOR · ESTA ORDEN AÚN NO ESTÁ APROBADA</div>{%- elif doc.docstatus == 2 -%}<div class="borr">ANULADA</div>{%- endif -%}
+  <table class="top"><tr>
+    <td style="width:62%; padding-top:6px;"><img src="/files/metasil-logo.png" style="max-height:78px; max-width:330px;"></td>
+    <td style="width:38%;"><div class="box"><div class="ruc">R.U.C. {{ RUC_METASIL }}</div><div class="tit">ORDEN DE COMPRA</div><div class="num">No. {{ doc.name }}</div></div>
+      <div class="fecha">Lima, {{ "%02d" | format(f.day) }} de {{ MESES[f.month] }} del {{ f.year }}</div></td>
+  </tr></table>
+
+  <table class="dat"><tr>
+    <td style="width:62%;"><table>
+      <tr><td class="k">Señores:</td><td>{{ doc.supplier_name or doc.supplier }}</td></tr>
+      <tr><td class="k">RUC:</td><td>{{ sup_ruc }}</td></tr>
+      <tr><td class="k">Dirección:</td><td>{{ dir }}</td></tr>
+      <tr><td class="k">Atención:</td><td>{{ doc.contact_display or "" }}</td></tr>
+      <tr><td class="k">Correo:</td><td>{{ doc.contact_email or "" }}</td></tr>
+      <tr><td class="k">Cotización:</td><td>{{ doc.metasil_cotizacion_proveedor or "" }}</td></tr>
+      <tr><td class="k">Cond. pago:</td><td><b>{{ (doc.metasil_condicion_pago or "") | upper }}</b></td></tr>
+    </table></td>
+    <td style="width:38%; vertical-align:bottom;"><table>
+      <tr><td class="k">Nº RQ :</td><td>{{ rqs | join(", ") }}</td></tr>
+      <tr><td class="k">Teléfono:</td><td>{{ resp_tel }}</td></tr>
+      <tr><td class="k">Responsable:</td><td>{{ (frappe.db.get_value("User", resp_user, "full_name") or "") | upper }}</td></tr>
+    </table></td>
+  </tr></table>
+
+  <table class="it" style="margin-top:8px;">
+    <thead><tr>
+      <th style="width:5%;">ITEM</th><th style="width:12%;">CODIGO</th><th>DESCRIPCION</th><th style="width:8%;">CANTIDAD</th><th style="width:5%;">UM</th><th style="width:13%;">OT</th><th style="width:9%;">VALOR UNITARIO</th><th style="width:10%;">SUB TOTAL</th>
+    </tr></thead>
+    <tbody>
+    {%- for it in doc.items -%}
+      {%- set otn = frappe.db.get_value("Project", it.project, "project_name") if it.project else "" -%}
+      {%- set prop = frappe.db.get_value("Project", it.project, "metasil_propuesta") if it.project else None -%}
+      {%- set asunto = frappe.db.get_value("Propuesta", prop, "asunto") if prop else "" -%}
+      <tr>
+        <td>{{ "%03d" | format(it.idx) }}</td>
+        <td>{{ it.item_code }}</td>
+        <td>{{ it.item_name }}{% if it.description and (it.description | striptags | trim) != it.item_name %}<br><span style="font-size:9.5px;color:#444;">{{ it.description | striptags | truncate(160) }}</span>{% endif %}</td>
+        <td class="n">{{ "{:,.2f}".format(it.qty) }}</td>
+        <td>{{ it.uom }}</td>
+        <td class="ot">{{ otn or "" }}{% if asunto %}<br>{{ (asunto | upper | truncate(40)) }}{% endif %}</td>
+        <td class="n">{{ "{:,.3f}".format(it.rate) }}</td>
+        <td class="n">{{ "{:,.2f}".format(it.amount) }}</td>
+      </tr>
+    {%- endfor -%}
+      <tr class="last"><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <table class="tot">
+    <tr>
+      <td rowspan="3" style="vertical-align:top; width:72%;">Son: {{ son }} &nbsp; {{ MON }}<br><br><br>Sírvase atender la presente orden a los precios, plazos y especificaciones establecidas en su cotización:</td>
+      <td style="width:12%;">SUB TOTAL</td><td style="width:4%;">{{ SIM }}</td><td class="n" style="width:12%;">{{ "{:,.2f}".format(doc.net_total) }}</td>
+    </tr>
+    <tr><td>IGV {{ igv_pct | int }}%</td><td>{{ SIM }}</td><td class="n">{{ "{:,.2f}".format(doc.total_taxes_and_charges or 0) }}</td></tr>
+    <tr><td><b>TOTAL</b></td><td>{{ SIM }}</td><td class="n"><b>{{ "{:,.2f}".format(doc.grand_total) }}</b></td></tr>
+  </table>
+
+  <p style="margin-top:12px; font-size:11px;">OBSERVACIONES : &nbsp; {{ (doc.remarks or "") | upper }}</p>
+  {%- set DOCL = [("metasil_doc_cert_calidad","Certificado de calidad"),("metasil_doc_cert_colada","Certificado de colada / mill test"),("metasil_doc_ficha","Ficha técnica"),("metasil_doc_msds","Hoja de seguridad (MSDS)"),("metasil_doc_calibracion","Certificado de calibración"),("metasil_doc_garantia","Certificado de garantía"),("metasil_doc_manual","Manual / catálogo"),("metasil_doc_protocolo","Protocolo de pruebas"),("metasil_doc_origen","Certificado de origen"),("metasil_doc_dossier","Dossier de calidad")] -%}
+  {%- set docs = ["Guía de remisión con el N.° de esta OC", "Factura"] -%}
+  {%- for k, t in DOCL -%}{%- if doc.get(k) -%}{%- set _ = docs.append(t) -%}{%- endif -%}{%- endfor -%}
+  {%- if doc.metasil_doc_otros -%}{%- set _ = docs.append(doc.metasil_doc_otros) -%}{%- endif -%}
+  <p style="margin-top:6px; font-size:10.5px;"><b>DOCUMENTOS QUE DEBE ENTREGAR CON LA MERCADERÍA:</b> {{ docs | join(" · ") }}. Sin estos documentos no se otorga conformidad ni se tramita el pago.</p>
+  {%- if doc.terms -%}<p style="font-size:10px; margin-top:4px;">Esta orden está sujeta a las <b>Condiciones Generales de Compra</b> de la página siguiente (penalidad por retraso, inspección en la recepción, certificados de calidad, garantía y facturación).</p>{%- endif -%}
+
+  <table class="firmas"><tr>
+    <td style="width:33%;"><div class="lin">{{ (solicitante or "") | upper }}<br>Solicitante</div></td>
+    <td style="width:33%;"><div class="lin">{{ FIRMA_FINANZAS }}<br>Finanzas</div></td>
+    <td style="width:34%;"><div class="lin">{{ FIRMA_GERENCIA }}<br>Gerencia General</div></td>
+  </tr></table>
+  {%- if doc.terms -%}
+  <div style="page-break-before: always;"></div>
+  <table class="top"><tr><td style="width:62%;"><img src="/files/metasil-logo.png" style="max-height:48px;"></td><td style="width:38%; text-align:right; font-size:11px;">Orden de compra No. <b>{{ doc.name }}</b></td></tr></table>
+  <div class="tyc" style="font-size:9.8px; line-height:1.45; text-align:justify; margin-top:10px;">{{ doc.terms }}</div>
+  <table class="firmas"><tr><td style="width:50%;"></td><td style="width:50%;"><div class="lin">Firma y sello del proveedor<br>(conformidad con la orden y sus condiciones)</div></td></tr></table>
+  {%- endif -%}
+</div>

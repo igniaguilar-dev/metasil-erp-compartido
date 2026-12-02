@@ -1,0 +1,112 @@
+[
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "accounting_dimensions_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-accounting_dimensions_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "base_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-base_rounded_total-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "base_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-base_rounded_total-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "disable_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-disable_rounded_total-default",
+  "property": "default",
+  "property_type": "Text",
+  "value": "0"
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "in_words",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-in_words-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "in_words",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-in_words-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "provisional_expense_account",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-provisional_expense_account-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-rounded_total-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-rounded_total-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Purchase Receipt",
+  "doctype_or_field": "DocField",
+  "field_name": "scan_barcode",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Purchase Receipt-scan_barcode-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ }
+]

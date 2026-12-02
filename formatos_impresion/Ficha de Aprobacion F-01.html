@@ -1,0 +1,68 @@
+{%- set d = doc -%}
+{%- set P = d.precio_final or 0 -%}
+{%- macro pct(x) -%}{{ "%.1f"|format((x or 0) / P * 100) if P else "—" }}{%- endmacro -%}
+{%- macro m(x) -%}{{ "{:,.2f}".format(x or 0) }}{%- endmacro -%}
+{%- set par = frappe.get_doc("Parametros Oficina Tecnica") -%}
+{%- set hijas = d.cotizaciones | selectattr("cotizacion", "ne", "MADRE") | list -%}
+{%- set c13 = (d.controles | selectattr("n", "equalto", 13) | list) -%}
+<style>
+.f01{font-family:Arial,Helvetica,sans-serif;font-size:10.5px;color:#111}
+.f01 h1{font-size:15px;margin:0}.f01 h2{font-size:11.5px;background:#1f2937;color:#fff;padding:3px 6px;margin:10px 0 4px}
+.f01 table{width:100%;border-collapse:collapse}.f01 td,.f01 th{border:1px solid #9ca3af;padding:3px 5px;vertical-align:top}
+.f01 th{background:#f3f4f6;text-align:left}.f01 .n{text-align:right;white-space:nowrap}.f01 .hd td{border:none;padding:1px 0}
+.f01 .firma td{height:58px;width:25%}.f01 .muted{color:#555;font-size:9.5px}
+</style>
+<div class="f01">
+<table class="hd"><tr><td><h1>FICHA DE APROBACIÓN DE PROPUESTA</h1><span class="muted">MS-OTEC-PR-01-F-01 Rev. 01 · METASIL S.A.C.</span></td><td class="n"><b>{{ d.expediente }} · Rev. {{ d.revision }}</b><br><span class="muted">Generada desde el ERP el {{ frappe.utils.formatdate(frappe.utils.nowdate()) }}</span></td></tr></table>
+<h2>1 · IDENTIFICACIÓN</h2>
+<table>
+<tr><th style="width:22%">Expediente</th><td>{{ d.expediente }} · Revisión {{ d.revision }}</td><th style="width:18%">Propuesta técnica</th><td>{{ (d.expediente or "").replace("PE-MS","PT-MS") }} · Rev. {{ d.revision }}</td></tr>
+<tr><th>Cliente</th><td colspan="3">{{ d.cliente }}</td></tr>
+<tr><th>Alcance</th><td colspan="3">{{ d.asunto }}{% if d.alcance %} — {{ d.alcance }}{% endif %}</td></tr>
+<tr><th>Línea de la madre</th><td>{{ d.linea }} · {{ d.linea_negocio or "" }}{% if d.tipo_ingenieria %} · {{ d.tipo_ingenieria }}{% endif %}</td><th>Moneda y T. C.</th><td>{{ d.moneda }} · T. C. {{ d.tipo_cambio }} · plazo {{ d.plazo_meses }} meses</td></tr>
+<tr><th>Corte de precios</th><td>{{ frappe.utils.formatdate(d.fecha_corte) if d.fecha_corte else "—" }}</td><th>Venta</th><td>{{ d.venta }}</td></tr>
+</table>
+<h2>2 · PRESUPUESTO META</h2>
+<table><tr><th>Componente</th><th class="n">Importe {{ d.moneda }}</th><th class="n">% de la venta</th></tr>
+<tr><td>Costo directo de obra (incluye el precio interno de las hijas)</td><td class="n">{{ m(d.costo_directo) }}</td><td class="n">{{ pct(d.costo_directo) }}</td></tr>
+<tr><td>Gastos generales de obra</td><td class="n">{{ m(d.gg_obra) }}</td><td class="n">{{ pct(d.gg_obra) }}</td></tr>
+<tr><td><b>Costo del proyecto</b></td><td class="n"><b>{{ m(d.costo_proyecto) }}</b></td><td class="n">{{ pct(d.costo_proyecto) }}</td></tr>
+<tr><td>· de él, pase directo</td><td class="n">{{ m(d.pase_directo_total) }}</td><td class="n">{{ pct(d.pase_directo_total) }}</td></tr>
+<tr><td>· costos proporcionales al precio (cartas fianza y pólizas)</td><td class="n">{{ m(d.proporcionales_monto) }}</td><td class="n">{{ pct(d.proporcionales_monto) }}</td></tr>
+<tr><td>Absorción · tasa {{ "%.1f"|format(d.tasa_absorcion or 0) }} % (corporativa {{ m(d.absorcion_corporativa) }} + línea de la madre {{ m(d.absorcion_linea_madre) }})</td><td class="n">{{ m(d.absorcion) }}</td><td class="n">{{ pct(d.absorcion) }}</td></tr>
+<tr><td>Contingencia</td><td class="n">{{ m(d.contingencia) }}</td><td class="n">{{ pct(d.contingencia) }}</td></tr>
+<tr><td>Utilidad de la madre</td><td class="n">{{ m(d.utilidad_madre) }}</td><td class="n">{{ pct(d.utilidad_madre) }}</td></tr>
+<tr><td>Utilidad consolidada de METASIL (madre + hijas)</td><td class="n">{{ m(d.utilidad_consolidada) }}</td><td class="n">{{ pct(d.utilidad_consolidada) }}</td></tr>
+<tr><td><b>Precio de venta sin IGV</b></td><td class="n"><b>{{ m(P) }}</b></td><td class="n">100,0</td></tr>
+{% if d.tipo_proyecto == "OPE" and d.tarifa_mensual %}<tr><td>Tarifa mensual sin IGV</td><td class="n">{{ m(d.tarifa_mensual) }}</td><td></td></tr>{% endif %}
+</table>
+<table style="margin-top:4px">
+<tr><th style="width:26%">Dirección del cálculo</th><td>{% if d.precio_adoptado %}☒ El precio lo fija el mercado — la utilidad es la que resulta{% else %}☒ METASIL fija el precio — se obtiene dividiendo{% endif %}</td></tr>
+<tr><th>Precio que exige la política</th><td>{{ m(d.precio_calculado) }} · distancia al precio adoptado {{ "%.2f"|format(d.distancia or 0) }} %</td></tr>
+<tr><th>Utilidad</th><td>rango de la línea {{ d.utilidad_min }} a {{ d.utilidad_max }} % · aplicada {{ "%.2f"|format(d.utilidad_va or 0) }} % · {% if not d.utilidad_adoptada %}☒ máximo (por defecto){% else %}☒ rebajada en negociación{% endif %}</td></tr>
+<tr><th>Contingencia</th><td>mínimo de la línea {{ d.contingencia_min }} % · adoptada {{ d.contingencia_aplicada }} %</td></tr>
+<tr><th>Costo del proyecto</th><td>máximo de la línea {{ "%.1f"|format(d.costo_max or 0) }} % · real {{ "%.1f"|format(d.costo_va or 0) }} %</td></tr>
+<tr><th>Absorción en soles</th><td>S/ {{ m((d.absorcion_recuperada or 0) * ((d.tipo_cambio or 1) if d.moneda == "US$" else 1)) }} · de la madre y de las hijas (absorción comprometida)</td></tr>
+</table>
+<h2>3 · COTIZACIONES HIJAS</h2>
+{% if hijas %}<table><tr><th>Hija</th><th>Línea</th><th class="n">Costo</th><th class="n">Tasa línea %</th><th class="n">Utilidad %</th><th class="n">Precio interno</th><th>Partida · fase en la madre</th><th>F-05</th></tr>
+{% for c in hijas %}<tr><td>{{ c.cotizacion }} · {{ c.codigo_hija or "" }}</td><td>{{ c.linea }}</td><td class="n">{{ m(c.costo) }}</td><td class="n">{{ "%.1f"|format(c.tasa_linea or 0) }}</td><td class="n">{{ "%.1f"|format(c.utilidad_aplicada or 0) }}</td><td class="n">{{ m(c.precio_interno) }}</td><td>{{ c.partida_madre }} · {{ c.fase_madre or "—" }}</td><td>{{ frappe.utils.formatdate(c.f05_fecha) if c.f05_fecha else "PENDIENTE" }}<br><span class="muted">{{ c.f05_firma or "" }}</span></td></tr>{% endfor %}
+</table>{% else %}<p>☒ La propuesta no tiene hijas.</p>{% endif %}
+<h2>4 · CONTROLES DEL LIBRO</h2>
+<table>
+<tr><th style="width:45%">Estado de los controles</th><td>{{ d.estado_propuesta }}</td></tr>
+<tr><th>Controles en ERROR</th><td>{{ d.errores or 0 }}</td></tr>
+<tr><th>Controles en REVISAR (cada uno con sustento en el expediente)</th><td>{{ d.por_revisar or 0 }}{% for x in d.controles if x.estado == "REVISAR" %}<br>· N.º {{ x.n }} {{ x.control }} ({{ x.valor }}){% endfor %}</td></tr>
+<tr><th>META = VENTA = cuadro de precios</th><td>Diferencia {{ m(d.control_meta_venta) }}</td></tr>
+<tr><th>Parámetros iguales al MS-OTEC-PR-01-A-01 vigente</th><td>{{ par.doc_ref or "" }}</td></tr>
+<tr><th>Recursos con alta solicitada</th><td>{{ c13[0].valor if c13 else 0 }} (se tramitan antes de adjudicar)</td></tr>
+</table>
+<h2>5 · APROBACIONES</h2>
+<table class="firma"><tr>
+<td><b>1 · CIERRA</b><br>Jefatura de Oficina Técnica<br>{{ d.cierre_ot_por or "" }}<br><span class="muted">{{ frappe.utils.format_datetime(d.cierre_ot_fecha) if d.cierre_ot_fecha else "Fecha: __/__/____" }}</span></td>
+<td><b>2 · APRUEBA Y REMITE</b><br>Gerencia Comercial<br>{{ d.aprob_com_por or "" }}<br><span class="muted">{{ frappe.utils.format_datetime(d.aprob_com_fecha) if d.aprob_com_fecha else "Fecha: __/__/____" }}</span></td>
+<td><b>3 · VERIFICA</b><br>Adm. y Finanzas · ☐ absorción a la tasa vigente ☐ utilidad en rango<br>{{ d.aprob_fin_por or "" }} {{ d.aprob_fin or "" }}<br><span class="muted">{{ frappe.utils.format_datetime(d.aprob_fin_fecha) if d.aprob_fin_fecha else "Fecha: __/__/____" }}</span></td>
+<td><b>4 · AUTORIZA</b><br>Gerencia General<br>{{ d.aprob_gg_por or "" }} {{ d.aprob_gg or "" }}<br><span class="muted">{{ frappe.utils.format_datetime(d.aprob_gg_fecha) if d.aprob_gg_fecha else "Fecha: __/__/____" }}</span></td>
+</tr></table>
+<p class="muted">Las casillas 3 y 4 reciben el paquete simultáneamente y firman en ese orden. El costo del proyecto más la absorción vigente (piso: {{ m(d.piso) }}) es el piso del precio. Esta ficha se archiva en el expediente por un plazo mínimo de diez años.</p>
+</div>

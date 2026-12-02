@@ -1,0 +1,65 @@
+{
+ "charts": [
+  {
+   "chart_name": "Top Customers",
+   "doctype": "Workspace Chart",
+   "idx": 1,
+   "label": "Top Customers",
+   "name": "gs6bpju227",
+   "parent": "ERPNext Settings",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  }
+ ],
+ "content": "[{\"id\": \"1c097e6187\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Top Customers\", \"col\": 12}}, {\"id\": \"719ae0d3bd\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Customers\", \"col\": 4}}, {\"id\": \"8058b27fbe\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Active Suppliers\", \"col\": 4}}, {\"id\": \"183d2da232\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Warehouses\", \"col\": 4}}]",
+ "custom_blocks": [],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "sliders-horizontal",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "ERPNext Settings",
+ "links": [],
+ "module": "Setup",
+ "name": "ERPNext Settings",
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 1,
+   "label": "Active Customers",
+   "name": "gs61n0vfan",
+   "number_card_name": "Active Customers",
+   "parent": "ERPNext Settings",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 2,
+   "label": "Active Suppliers",
+   "name": "gs6oeaab0g",
+   "number_card_name": "Active Suppliers",
+   "parent": "ERPNext Settings",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 3,
+   "label": "Total Warehouses",
+   "name": "gs6d6t4ec1",
+   "number_card_name": "Total Warehouses",
+   "parent": "ERPNext Settings",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  }
+ ],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 19,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "ERPNext Settings",
+ "type": "Workspace"
+}

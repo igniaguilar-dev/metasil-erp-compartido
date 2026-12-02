@@ -1,0 +1,13 @@
+[
+ {
+  "doc_type": "Asset Depreciation Schedule",
+  "doctype_or_field": "DocField",
+  "field_name": "accounting_dimensions_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Asset Depreciation Schedule-accounting_dimensions_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ }
+]

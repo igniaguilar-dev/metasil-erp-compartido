@@ -1,0 +1,8 @@
+{
+ "dt": "Purchase Order",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Condición de pago - Purchase Order",
+ "view": "Form"
+}

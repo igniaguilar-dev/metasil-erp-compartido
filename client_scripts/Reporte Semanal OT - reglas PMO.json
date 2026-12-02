@@ -1,0 +1,8 @@
+{
+ "dt": "Reporte Semanal OT",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Reporte Semanal OT - reglas PMO",
+ "view": "Form"
+}

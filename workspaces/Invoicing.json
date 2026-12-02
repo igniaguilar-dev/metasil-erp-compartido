@@ -1,0 +1,66 @@
+{
+ "charts": [
+  {
+   "chart_name": "Outgoing Bills (Sales Invoice)",
+   "doctype": "Workspace Chart",
+   "idx": 1,
+   "label": "Outgoing Bills (Sales Invoice)",
+   "name": "gotivnnh35",
+   "parent": "Invoicing",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  }
+ ],
+ "content": "[{\"id\": \"89faa04783\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Outgoing Bills (Sales Invoice)\", \"col\": 12}}, {\"id\": \"aa2a9ef0d3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Outgoing Bills\", \"col\": 4}}, {\"id\": \"f24f8645d6\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Incoming Bills\", \"col\": 4}}, {\"id\": \"a2cd2dc7f7\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Outgoing Payment\", \"col\": 4}}]",
+ "custom_blocks": [],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "wallet",
+ "idx": 4,
+ "is_hidden": 0,
+ "label": "Invoicing",
+ "links": [],
+ "module": "Accounts",
+ "module_onboarding": "Accounting Onboarding",
+ "name": "Invoicing",
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 1,
+   "label": "Total Outgoing Bills",
+   "name": "got4eep5ir",
+   "number_card_name": "Total Outgoing Bills",
+   "parent": "Invoicing",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 2,
+   "label": "Total Incoming Bills",
+   "name": "gotfn5ch4j",
+   "number_card_name": "Total Incoming Bills",
+   "parent": "Invoicing",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 3,
+   "label": "Total Outgoing Payment",
+   "name": "got9vqf7g0",
+   "number_card_name": "Total Outgoing Payment",
+   "parent": "Invoicing",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  }
+ ],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 2,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "Invoicing",
+ "type": "Workspace"
+}

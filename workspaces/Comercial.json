@@ -1,0 +1,46 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"cmblk01\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"Comercial METASIL\", \"col\": 12}}, {\"id\": \"mspanel1\", \"type\": \"custom_block\", \"data\": {\"custom_block_name\": \"METASIL Panel\", \"col\": 12}}]",
+ "custom_blocks": [
+  {
+   "custom_block_name": "Comercial METASIL",
+   "doctype": "Workspace Custom Block",
+   "idx": 1,
+   "label": "Comercial METASIL",
+   "name": "965f8nlnfv",
+   "parent": "Comercial",
+   "parentfield": "custom_blocks",
+   "parenttype": "Workspace"
+  },
+  {
+   "custom_block_name": "METASIL Panel",
+   "doctype": "Workspace Custom Block",
+   "idx": 2,
+   "label": "METASIL Panel",
+   "name": "2670u2fn9i",
+   "parent": "Comercial",
+   "parentfield": "custom_blocks",
+   "parenttype": "Workspace"
+  }
+ ],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "sell",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "Comercial",
+ "link_type": "DocType",
+ "links": [],
+ "module": "METASIL",
+ "name": "Comercial",
+ "number_cards": [],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 0,
+ "shortcuts": [],
+ "standard": 0,
+ "title": "Comercial",
+ "type": "Workspace"
+}

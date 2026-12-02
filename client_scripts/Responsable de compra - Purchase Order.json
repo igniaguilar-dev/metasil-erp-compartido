@@ -1,0 +1,8 @@
+{
+ "dt": "Purchase Order",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Responsable de compra - Purchase Order",
+ "view": "Form"
+}

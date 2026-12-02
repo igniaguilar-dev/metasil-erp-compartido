@@ -1,0 +1,99 @@
+<style>
+.f5{font-family:Arial,Helvetica,sans-serif;font-size:9.5px;color:#1a1a1a}
+.f5 .pg{page-break-after:always}
+.f5 .pg:last-child{page-break-after:auto}
+.f5 .hd{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #1f3a68;padding-bottom:6px;margin-bottom:8px}
+.f5 .hd img{height:34px}
+.f5 .hd .t{text-align:center;flex:1}
+.f5 .hd .t b{font-size:13px;display:block}
+.f5 .hd .t span{font-size:8.5px;color:#555}
+.f5 .hd .n{border:1px solid #1f3a68;padding:5px 8px;font-size:9px;text-align:center;min-width:120px}
+.f5 .sec{background:#3f51a3;color:#fff;font-weight:bold;padding:3px 6px;margin:8px 0 0}
+.f5 table{width:100%;border-collapse:collapse}
+.f5 td,.f5 th{border:1px solid #cfd4e2;padding:3px 5px;vertical-align:top}
+.f5 th{background:#e9ecf5;font-weight:bold;text-align:left}
+.f5 .r{text-align:right;white-space:nowrap}
+.f5 .k{background:#f3f4f8;font-weight:bold;width:22%}
+.f5 .z td{color:#9a9a9a}
+.f5 .z .nota{color:#b0302f;font-style:italic}
+.f5 .tot td{font-weight:bold;background:#eef0f7}
+.f5 .bor{background:#fde8e8;color:#b0302f;text-align:center;font-weight:bold;padding:3px;margin-bottom:6px}
+.f5 .firmas{display:flex;justify-content:space-around;margin-top:34px}
+.f5 .firmas div{width:40%;border-top:1px solid #333;text-align:center;padding-top:3px}
+.f5 .pie{margin-top:10px;font-size:7.5px;color:#777;text-align:right}
+</style>
+{%- macro m(x) -%}{{ "{:,.2f}".format(x or 0) }}{%- endmacro -%}
+{%- macro p(x) -%}{{ "{:,.1f}".format(x or 0) }} %{%- endmacro -%}
+{%- set met = {} -%}
+{%- for pt in doc.partidas -%}{%- set _ = met.update({pt.clave: (pt.metrado or 0)}) -%}{%- endfor -%}
+{%- set hijas = doc.cotizaciones | selectattr("cotizacion", "ne", "MADRE") | list -%}
+<div class="f5">
+{%- if not hijas -%}
+<p>Esta propuesta no tiene cotizaciones hijas.</p>
+{%- endif -%}
+{%- for c in hijas -%}
+{%- set fases = frappe.get_all("Fase de Ejecucion", filters={"aplica_a": c.linea, "activa": 1}, fields=["name","nombre","orden","gestion"], order_by="orden asc") -%}
+{%- set agg = {} -%}
+{%- for f in fases -%}{%- set _ = agg.update({f.name: {"hh":0,"mo":0,"mat":0,"eq":0,"srv":0,"np":[]}}) -%}{%- endfor -%}
+{%- for a in doc.apu if a.cotizacion == c.cotizacion -%}
+  {%- if a.fase not in agg -%}{%- set _ = agg.update({a.fase: {"hh":0,"mo":0,"mat":0,"eq":0,"srv":0,"np":[]}}) -%}{%- endif -%}
+  {%- set g = agg[a.fase] -%}{%- set c0 = (a.recurso or "")[:1] -%}
+  {%- if c0 == "1" -%}{%- set _ = g.update({"mo": g.mo + (a.importe or 0)}) -%}{%- if (a.und or "")|upper == "HH" -%}{%- set _ = g.update({"hh": g.hh + (a.cantidad or 0) * (met.get(a.clave) or 0)}) -%}{%- endif -%}
+  {%- elif c0 == "2" -%}{%- set _ = g.update({"mat": g.mat + (a.importe or 0)}) -%}
+  {%- elif c0 in ["3","6"] -%}{%- set _ = g.update({"eq": g.eq + (a.importe or 0)}) -%}
+  {%- else -%}{%- set _ = g.update({"srv": g.srv + (a.importe or 0)}) -%}{%- endif -%}
+  {%- if a.clave not in g.np -%}{%- set _ = g.np.append(a.clave) -%}{%- endif -%}
+{%- endfor -%}
+{%- for s in doc.sin_apu if s.cotizacion == c.cotizacion -%}
+  {%- if s.fase not in agg -%}{%- set _ = agg.update({s.fase: {"hh":0,"mo":0,"mat":0,"eq":0,"srv":0,"np":[]}}) -%}{%- endif -%}
+  {%- set g = agg[s.fase] -%}{%- set c0 = (s.recurso or "")[:1] -%}
+  {%- if c0 == "1" -%}{%- set _ = g.update({"mo": g.mo + (s.importe or 0)}) -%}
+  {%- elif c0 == "2" -%}{%- set _ = g.update({"mat": g.mat + (s.importe or 0)}) -%}
+  {%- elif c0 in ["3","6"] -%}{%- set _ = g.update({"eq": g.eq + (s.importe or 0)}) -%}
+  {%- else -%}{%- set _ = g.update({"srv": g.srv + (s.importe or 0)}) -%}{%- endif -%}
+  {%- set _ = g.np.append("sin APU") -%}
+{%- endfor -%}
+{%- set costo = c.costo or 0 -%}
+<div class="pg">
+{%- if doc.docstatus == 0 -%}<div class="bor">BORRADOR · la propuesta aún no está validada</div>{%- endif -%}
+<div class="hd">
+  <img src="/files/metasil-logo.png">
+  <div class="t"><b>RESUMEN DE COTIZACIÓN HIJA POR FASE</b><span>MS-OTEC-PR-01-F-05 · Conformidad de la línea · METASIL S.A.C.</span></div>
+  <div class="n">{{ c.codigo_hija or (doc.name ~ " · " ~ c.cotizacion) }}<br><b>{{ c.cotizacion }} · {{ c.linea }}</b></div>
+</div>
+<div class="sec">Datos de la cotización hija</div>
+<table>
+<tr><td class="k">Propuesta madre</td><td>{{ doc.name }} · {{ doc.asunto or "" }}</td><td class="k">Cliente</td><td>{{ doc.cliente or "" }}</td></tr>
+<tr><td class="k">Alcance de la hija</td><td colspan="3">{{ c.alcance or "" }}</td></tr>
+<tr><td class="k">Línea</td><td>{{ c.linea }} · régimen {{ c.regimen or doc.regimen_mo }} · jornada {{ c.jornada or doc.jornada }} h</td><td class="k">Va en la madre</td><td>fase {{ c.fase_madre or "—" }} · ítem {{ c.item_madre or "—" }}</td></tr>
+<tr><td class="k">Moneda</td><td>{{ doc.moneda }} · TC {{ doc.tipo_cambio }}</td><td class="k">Fecha de corte</td><td>{{ frappe.utils.formatdate(doc.fecha_corte, "dd.MM.yyyy") if doc.fecha_corte else "" }}</td></tr>
+</table>
+<div class="sec">Costo por fase de la línea {{ c.linea }} (todas las fases; 0.00 = no se cargó nada)</div>
+<table>
+<tr><th style="width:9%">Fase</th><th>Nombre</th><th class="r">HH</th><th class="r">Mano de obra</th><th class="r">Materiales</th><th class="r">Equipos</th><th class="r">Servicios y otros</th><th class="r">Costo</th><th class="r">% del costo</th><th class="r" style="width:6%">Partidas</th></tr>
+{%- set T = {"hh":0,"mo":0,"mat":0,"eq":0,"srv":0} -%}
+{%- set orden = fases | map(attribute="name") | list -%}
+{%- for k in agg.keys() if k not in orden -%}{%- set _ = orden.append(k) -%}{%- endfor -%}
+{%- set nom = {} -%}{%- for f in fases -%}{%- set _ = nom.update({f.name: f.nombre ~ (" (gestión)" if f.gestion else "")}) -%}{%- endfor -%}
+{%- for k in orden -%}
+{%- set g = agg[k] -%}{%- set ct = g.mo + g.mat + g.eq + g.srv -%}
+{%- for x in ["hh","mo","mat","eq","srv"] -%}{%- set _ = T.update({x: T[x] + g[x]}) -%}{%- endfor -%}
+<tr class="{{ 'z' if ct == 0 else '' }}"><td>{{ k }}</td><td>{{ nom.get(k, "Fase fuera de la línea") }}{% if ct == 0 %} <span class="nota">· sin carga</span>{% endif %}</td>
+<td class="r">{{ "{:,.1f}".format(g.hh) }}</td><td class="r">{{ m(g.mo) }}</td><td class="r">{{ m(g.mat) }}</td><td class="r">{{ m(g.eq) }}</td><td class="r">{{ m(g.srv) }}</td><td class="r"><b>{{ m(ct) }}</b></td><td class="r">{{ p(ct / costo * 100 if costo else 0) }}</td><td class="r">{{ (g.np | reject("equalto","sin APU") | list | length) }}{% if "sin APU" in g.np %} +S{% endif %}</td></tr>
+{%- endfor -%}
+{%- set ct = T.mo + T.mat + T.eq + T.srv -%}
+<tr class="tot"><td colspan="2">TOTAL DE LA HIJA</td><td class="r">{{ "{:,.1f}".format(T.hh) }}</td><td class="r">{{ m(T.mo) }}</td><td class="r">{{ m(T.mat) }}</td><td class="r">{{ m(T.eq) }}</td><td class="r">{{ m(T.srv) }}</td><td class="r">{{ m(ct) }}</td><td class="r">100.0 %</td><td></td></tr>
+</table>
+<div style="font-size:8px;color:#666;margin-top:2px">Partidas = número de partidas con APU en la fase; «+S» = hay costos sin APU. Mano de obra a tarifa del escalafón; HH = horas de mano de obra de las partidas.</div>
+<div class="sec">Precio interno de la hija (A-01: costo ÷ (1 − tasa de línea − utilidad))</div>
+<table>
+<tr><td class="k">Costo de la hija</td><td class="r">{{ m(costo) }}</td><td class="k">Tasa de la línea</td><td class="r">{{ p(c.tasa_linea) }}</td></tr>
+<tr><td class="k">Absorción de la línea</td><td class="r">{{ m(c.absorcion_linea) }}</td><td class="k">Utilidad aplicada</td><td class="r">{{ p(c.utilidad_aplicada) }} {{ "· dentro del rango" if c.en_rango == "OK" else ("· FUERA DEL RANGO" if c.en_rango == "FUERA" else "") }}</td></tr>
+<tr><td class="k">Margen de la hija</td><td class="r">{{ m(c.margen) }}</td><td class="k">PRECIO INTERNO (costo para la madre)</td><td class="r"><b>{{ m(c.precio_interno) }}</b></td></tr>
+<tr><td class="k">Estado de la conformidad</td><td colspan="3">{{ c.estado or "" }}{% if c.aprob_linea %} · {{ c.aprob_linea }}{% endif %}{% if c.aprob_linea_por %} por {{ c.aprob_linea_por }}{% endif %}{% if c.f05_fecha %} · {{ frappe.utils.formatdate(c.f05_fecha, "dd.MM.yyyy") }}{% endif %}{% if c.aprob_linea_coment %} · {{ c.aprob_linea_coment }}{% endif %}</td></tr>
+</table>
+<div class="firmas"><div>Elaboró · Oficina Técnica</div><div>Conformidad · Gerencia de {{ {"FAB":"Fabricación","ING":"Ingeniería","INV":"Investigaciones","OPE":"Operaciones"}.get(c.linea, c.linea) }}</div></div>
+<div class="pie">Impreso desde el ERP METASIL · {{ frappe.utils.now_datetime().strftime("%d.%m.%Y %H:%M") }}</div>
+</div>
+{%- endfor -%}
+</div>

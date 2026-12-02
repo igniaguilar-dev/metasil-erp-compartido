@@ -1,0 +1,551 @@
+[
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Academics User",
+  "role_name": "Academics User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Accounts Manager",
+  "role_name": "Accounts Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Accounts User",
+  "role_name": "Accounts User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Administrador de Obra",
+  "role_name": "Administrador de Obra",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Administrator",
+  "role_name": "Administrator",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "All",
+  "role_name": "All",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Analytics",
+  "role_name": "Analytics",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Auditor",
+  "role_name": "Auditor",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Comercial",
+  "role_name": "Comercial",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Coordinacion BIM",
+  "role_name": "Coordinacion BIM",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 0,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Customer",
+  "role_name": "Customer",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Dashboard Manager",
+  "role_name": "Dashboard Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Delivery Manager",
+  "role_name": "Delivery Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Delivery User",
+  "role_name": "Delivery User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Desk User",
+  "role_name": "Desk User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Employee",
+  "role_name": "Employee",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Finanzas",
+  "role_name": "Finanzas",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Fleet Manager",
+  "role_name": "Fleet Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Flow User",
+  "role_name": "Flow User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Fulfillment User",
+  "role_name": "Fulfillment User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Gerencia Fabricacion",
+  "role_name": "Gerencia Fabricacion",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Gerencia General",
+  "role_name": "Gerencia General",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Gerencia Ingenieria",
+  "role_name": "Gerencia Ingenieria",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Gerencia Laboratorio",
+  "role_name": "Gerencia Laboratorio",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 0,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Guest",
+  "role_name": "Guest",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "HR Manager",
+  "role_name": "HR Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "HR User",
+  "role_name": "HR User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Inbox User",
+  "role_name": "Inbox User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Item Manager",
+  "role_name": "Item Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Jefatura Oficina Tecnica",
+  "role_name": "Jefatura Oficina Tecnica",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Knowledge Base Contributor",
+  "role_name": "Knowledge Base Contributor",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Knowledge Base Editor",
+  "role_name": "Knowledge Base Editor",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Maintenance Manager",
+  "role_name": "Maintenance Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Maintenance User",
+  "role_name": "Maintenance User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Manufacturing Manager",
+  "role_name": "Manufacturing Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Manufacturing User",
+  "role_name": "Manufacturing User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Marketing Manager",
+  "role_name": "Marketing Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Newsletter Manager",
+  "role_name": "Newsletter Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Oficina Tecnica",
+  "role_name": "Oficina Tecnica",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "PMO",
+  "role_name": "PMO",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Prepared Report User",
+  "role_name": "Prepared Report User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Projects Manager",
+  "role_name": "Projects Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Projects User",
+  "role_name": "Projects User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Purchase Manager",
+  "role_name": "Purchase Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Purchase Master Manager",
+  "role_name": "Purchase Master Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Purchase User",
+  "role_name": "Purchase User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Quality Manager",
+  "role_name": "Quality Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Report Manager",
+  "role_name": "Report Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Sales Manager",
+  "role_name": "Sales Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Sales Master Manager",
+  "role_name": "Sales Master Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Sales User",
+  "role_name": "Sales User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Script Manager",
+  "role_name": "Script Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Stock Manager",
+  "role_name": "Stock Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Stock User",
+  "role_name": "Stock User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Studio User",
+  "role_name": "Studio User",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 0,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Supplier",
+  "role_name": "Supplier",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Support Team",
+  "role_name": "Support Team",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "System Manager",
+  "role_name": "System Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Translator",
+  "role_name": "Translator",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Website Manager",
+  "role_name": "Website Manager",
+  "two_factor_auth": 0
+ },
+ {
+  "desk_access": 1,
+  "disabled": 0,
+  "idx": 0,
+  "is_custom": 0,
+  "name": "Workspace Manager",
+  "role_name": "Workspace Manager",
+  "two_factor_auth": 0
+ }
+]

@@ -1,0 +1,8 @@
+{
+ "dt": "Restriccion de OT",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Restriccion de OT - reglas PMO",
+ "view": "Form"
+}

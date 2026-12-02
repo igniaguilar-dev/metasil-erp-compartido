@@ -1,0 +1,66 @@
+{
+ "charts": [
+  {
+   "chart_name": "Budget Variance",
+   "doctype": "Workspace Chart",
+   "idx": 1,
+   "label": "Budget Variance",
+   "name": "gouojd879k",
+   "parent": "Financial Reports",
+   "parentfield": "charts",
+   "parenttype": "Workspace"
+  }
+ ],
+ "content": "[{\"id\": \"12e194822e\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Budget Variance\", \"col\": 12}}, {\"id\": \"1e3181e0cb\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Outgoing Bills\", \"col\": 4}}, {\"id\": \"94f620327b\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Incoming Bills\", \"col\": 4}}, {\"id\": \"e3e5de6c45\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Total Outgoing Payment\", \"col\": 4}}]",
+ "custom_blocks": [],
+ "doctype": "Workspace",
+ "hide_custom": 0,
+ "icon": "sheet",
+ "idx": 1,
+ "is_hidden": 0,
+ "label": "Financial Reports",
+ "links": [],
+ "module": "Accounts",
+ "module_onboarding": "Accounting Onboarding",
+ "name": "Financial Reports",
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 1,
+   "label": "Total Outgoing Bills",
+   "name": "goun3mnukq",
+   "number_card_name": "Total Outgoing Bills",
+   "parent": "Financial Reports",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 2,
+   "label": "Total Incoming Bills",
+   "name": "gou28ihfnp",
+   "number_card_name": "Total Incoming Bills",
+   "parent": "Financial Reports",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "idx": 3,
+   "label": "Total Outgoing Payment",
+   "name": "goudbgr25q",
+   "number_card_name": "Total Outgoing Payment",
+   "parent": "Financial Reports",
+   "parentfield": "number_cards",
+   "parenttype": "Workspace"
+  }
+ ],
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 5,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "Financial Reports",
+ "type": "Workspace"
+}

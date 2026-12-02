@@ -1,0 +1,166 @@
+[
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "accounting_dimensions_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-accounting_dimensions_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "base_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-base_rounded_total-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "base_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-base_rounded_total-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "disable_rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-disable_rounded_total-default",
+  "property": "default",
+  "property_type": "Text",
+  "value": "0"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "in_words",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-in_words-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "in_words",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-in_words-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocType",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-main-default_print_format",
+  "property": "default_print_format",
+  "property_type": "Link",
+  "value": "Delivery Note Classic"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-rounded_total-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "rounded_total",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-rounded_total-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "sales_team_section_break",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-sales_team_section_break-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "scan_barcode",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-scan_barcode-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "section_break1",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-section_break1-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "1"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "tax_id",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-tax_id-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "tax_id",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-tax_id-print_hide",
+  "property": "print_hide",
+  "property_type": "Check",
+  "value": "0"
+ },
+ {
+  "doc_type": "Delivery Note",
+  "doctype_or_field": "DocField",
+  "field_name": "utm_analytics_section",
+  "idx": 0,
+  "is_system_generated": 1,
+  "name": "Delivery Note-utm_analytics_section-hidden",
+  "property": "hidden",
+  "property_type": "Check",
+  "value": "0"
+ }
+]

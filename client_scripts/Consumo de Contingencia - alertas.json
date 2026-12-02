@@ -1,0 +1,8 @@
+{
+ "dt": "Consumo de Contingencia",
+ "enabled": 1,
+ "idx": 0,
+ "module": "METASIL",
+ "name": "Consumo de Contingencia - alertas",
+ "view": "Form"
+}
